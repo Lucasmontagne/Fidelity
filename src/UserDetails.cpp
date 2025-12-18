@@ -138,3 +138,14 @@ void UserDetails::selectUser(int userId) {
         }
     }
 }
+
+int UserDetails::getSelectedUserId() const {
+    QListWidgetItem *item = userList->currentItem();
+    return item ? item->data(Qt::UserRole).toInt() : -1;
+}
+
+void UserDetails::refreshCurrentPurchases() {
+    if (userList->currentItem()) {
+        onUserSelected();
+    }
+}

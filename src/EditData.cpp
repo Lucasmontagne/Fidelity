@@ -337,6 +337,7 @@ void EditData::deleteUser() {
         QMessageBox::information(this, "Succès", "Client supprimé avec succès");
         loadUsers();
         loadPurchases();
+        emit userDeleted();
     } else {
         QMessageBox::warning(this, "Erreur", "Échec de la suppression du client");
     }
@@ -392,6 +393,7 @@ void EditData::deleteProduct() {
         QMessageBox::information(this, "Succès", "Article supprimé avec succès");
         loadProducts();
         loadPurchases();
+        emit productDeleted();
     } else {
         QMessageBox::warning(this, "Erreur", "Échec de la suppression de l'article");
     }
@@ -431,6 +433,7 @@ void EditData::deletePurchase() {
     if (row < 0) return;
 
     int purchaseId = purchaseTable->item(row, 0)->text().toInt();
+    int userId = editUserCombo->currentData().toInt();
 
     if (QMessageBox::question(this, "Confirmation", "Êtes-vous sûr de vouloir supprimer cet achat ?") != QMessageBox::Yes) {
         return;
@@ -443,6 +446,7 @@ void EditData::deletePurchase() {
     if (query.exec()) {
         QMessageBox::information(this, "Succès", "Achat supprimé avec succès");
         loadPurchases();
+        emit purchaseDeleted(userId);
     } else {
         QMessageBox::warning(this, "Erreur", "Échec de la suppression de l'achat");
     }

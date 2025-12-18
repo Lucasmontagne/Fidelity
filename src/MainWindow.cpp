@@ -24,6 +24,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     connect(addPurchaseTab, &AddPurchase::purchaseAdded, this, &MainWindow::onPurchaseAdded);
     connect(userRegistrationTab, &UserRegistration::userAdded, this, &MainWindow::onUserAdded);
     connect(productRegistrationTab, &ProductRegistration::productAdded, this, &MainWindow::onProductAdded);
+    connect(editDataTab, &EditData::userDeleted, this, &MainWindow::onUserDeleted);
+    connect(editDataTab, &EditData::productDeleted, this, &MainWindow::onProductDeleted);
+    connect(editDataTab, &EditData::purchaseDeleted, this, &MainWindow::onPurchaseDeleted);
     setWindowTitle("Fidelity");
     setWindowIcon(QIcon(":/Logo4.png"));
     setMinimumSize(800, 600);
@@ -48,6 +51,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
 void MainWindow::onPurchaseAdded(int userId) {
     tabWidget->setCurrentIndex(3); // Index of "Résumé Achats" tab
     userDetailsTab->selectUser(userId);
+    userDetailsTab->refreshCurrentPurchases(); // Refresh purchases for the selected user
+    editDataTab->loadPurchases(); // Refresh purchase table in edit data
 }
 
 void MainWindow::onUserAdded() {
@@ -59,4 +64,24 @@ void MainWindow::onUserAdded() {
 void MainWindow::onProductAdded() {
     addPurchaseTab->loadProducts();
     editDataTab->loadProducts();
+}
+
+void MainWindow::onUserDeleted() {
+    addPurchaseTab->loadUsers();
+    userDetailsTab->loadUsers();
+    editDataTab->loadUsers();
+}
+
+void MainWindow::onProductDeleted() {
+    addPurchaseTab->loadProducts();
+    editDataTab->loadProducts();
+}
+
+void MainWindow::onPurchaseDeleted(int userId) {
+    editDataTab->loadPurchases();
+    // Refresh UserDetails if the deleted purchase was for the currently selected user
+    int selectedUserId = userDetailsTab->getSelectedUserId();
+    if (selectedUserId != -1 && selectedUserId == userId) {
+        userDetailsTab->refreshCurrentPurchases();
+    }
 }

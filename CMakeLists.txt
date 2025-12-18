@@ -3,11 +3,13 @@ project(FidelityApp)
 
 set(CMAKE_CXX_STANDARD 17)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets Sql)
+set(CMAKE_PREFIX_PATH "C:/Qt/6.5.0/msvc2019_64")
 
-set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Sql Core Gui)
+
+set(CMAKE_AUTOMOC OFF)
 set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTOUIC OFF)
 
 add_executable(FidelityApp 
     src/main.cpp 
@@ -18,6 +20,12 @@ add_executable(FidelityApp
     src/AddPurchase.cpp
     src/UserDetails.cpp
     src/EditData.cpp
+    src/moc_MainWindow.cpp
+    src/moc_UserRegistration.cpp
+    src/moc_ProductRegistration.cpp
+    src/moc_AddPurchase.cpp
+    src/moc_UserDetails.cpp
+    src/moc_EditData.cpp
     include/MainWindow.h
     include/UserRegistration.h
     include/ProductRegistration.h

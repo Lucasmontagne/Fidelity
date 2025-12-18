@@ -6,8 +6,7 @@
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
-#include "../../../../include/ProductRegistration.h"
-#include <QtGui/qtextcursor.h>
+#include "../include/ProductRegistration.h"
 #include <QtCore/qmetatype.h>
 
 #if __has_include(<QtCore/qtmochelpers.h>)

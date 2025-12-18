@@ -15,6 +15,11 @@ class EditData : public QWidget {
 public:
     EditData(QWidget *parent = nullptr);
 
+signals:
+    void userDeleted();
+    void productDeleted();
+    void purchaseDeleted(int userId);
+
 public slots:
     void loadUsers();
     void loadProducts();

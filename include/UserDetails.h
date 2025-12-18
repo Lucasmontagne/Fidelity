@@ -12,9 +12,11 @@ class UserDetails : public QWidget {
 public:
     UserDetails(QWidget *parent = nullptr);
     void selectUser(int userId);
+    int getSelectedUserId() const;
 
 public slots:
     void loadUsers();
+    void refreshCurrentPurchases();
 
 private slots:
     void onUserSelected();

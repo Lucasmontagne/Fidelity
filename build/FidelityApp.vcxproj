@@ -119,23 +119,6 @@
       <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
-    <PreBuildEvent>
-      <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message>Automatic MOC and UIC for target FidelityApp</Message>
-      <Command>setlocal
-cd E:\Dev\Fidelity\build
-if %errorlevel% neq 0 goto :cmEnd
-E:
-if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen E:/Dev/Fidelity/build/CMakeFiles/FidelityApp_autogen.dir/AutogenInfo.json Debug
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-    </PreBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.5.0\msvc2019_64\lib\Qt6Widgetsd.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Sqld.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Guid.lib;d3d11.lib;dxgi.lib;dxguid.lib;dcomp.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Cored.lib;mpr.lib;userenv.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -186,23 +169,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
-    <PreBuildEvent>
-      <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message>Automatic MOC and UIC for target FidelityApp</Message>
-      <Command>setlocal
-cd E:\Dev\Fidelity\build
-if %errorlevel% neq 0 goto :cmEnd
-E:
-if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen E:/Dev/Fidelity/build/CMakeFiles/FidelityApp_autogen.dir/AutogenInfo.json Release
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-    </PreBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.5.0\msvc2019_64\lib\Qt6Widgets.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Sql.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Gui.lib;d3d11.lib;dxgi.lib;dxguid.lib;dcomp.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -253,23 +219,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
-    <PreBuildEvent>
-      <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message>Automatic MOC and UIC for target FidelityApp</Message>
-      <Command>setlocal
-cd E:\Dev\Fidelity\build
-if %errorlevel% neq 0 goto :cmEnd
-E:
-if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen E:/Dev/Fidelity/build/CMakeFiles/FidelityApp_autogen.dir/AutogenInfo.json MinSizeRel
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-    </PreBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.5.0\msvc2019_64\lib\Qt6Widgets.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Sql.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Gui.lib;d3d11.lib;dxgi.lib;dxguid.lib;dcomp.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -319,23 +268,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
-    <PreBuildEvent>
-      <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message>Automatic MOC and UIC for target FidelityApp</Message>
-      <Command>setlocal
-cd E:\Dev\Fidelity\build
-if %errorlevel% neq 0 goto :cmEnd
-E:
-if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen E:/Dev/Fidelity/build/CMakeFiles/FidelityApp_autogen.dir/AutogenInfo.json RelWithDebInfo
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-    </PreBuildEvent>
     <Link>
       <AdditionalDependencies>C:\Qt\6.5.0\msvc2019_64\lib\Qt6Widgets.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Sql.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Gui.lib;d3d11.lib;dxgi.lib;dxguid.lib;dcomp.lib;C:\Qt\6.5.0\msvc2019_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -485,11 +417,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="E:\Dev\Fidelity\build\FidelityApp_autogen\mocs_compilation_Debug.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
-    </ClCompile>
     <ClCompile Include="E:\Dev\Fidelity\src\main.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\Database.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\MainWindow.cpp" />
@@ -498,6 +425,12 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="E:\Dev\Fidelity\src\AddPurchase.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\UserDetails.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\EditData.cpp" />
+    <ClCompile Include="E:\Dev\Fidelity\src\moc_MainWindow.cpp" />
+    <ClCompile Include="E:\Dev\Fidelity\src\moc_UserRegistration.cpp" />
+    <ClCompile Include="E:\Dev\Fidelity\src\moc_ProductRegistration.cpp" />
+    <ClCompile Include="E:\Dev\Fidelity\src\moc_AddPurchase.cpp" />
+    <ClCompile Include="E:\Dev\Fidelity\src\moc_UserDetails.cpp" />
+    <ClCompile Include="E:\Dev\Fidelity\src\moc_EditData.cpp" />
     <ClInclude Include="E:\Dev\Fidelity\include\MainWindow.h" />
     <ClInclude Include="E:\Dev\Fidelity\include\UserRegistration.h" />
     <ClInclude Include="E:\Dev\Fidelity\include\ProductRegistration.h" />
@@ -507,21 +440,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <None Include="E:\Dev\Fidelity\resources\resources.qrc">
     </None>
     <ClCompile Include="E:\Dev\Fidelity\build\FidelityApp_autogen\3YJK5W5UP7\qrc_resources.cpp" />
-    <ClCompile Include="E:\Dev\Fidelity\build\FidelityApp_autogen\mocs_compilation_Release.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="E:\Dev\Fidelity\build\FidelityApp_autogen\mocs_compilation_MinSizeRel.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="E:\Dev\Fidelity\build\FidelityApp_autogen\mocs_compilation_RelWithDebInfo.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="E:\Dev\Fidelity\build\ZERO_CHECK.vcxproj">

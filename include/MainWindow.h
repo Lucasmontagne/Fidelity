@@ -20,6 +20,9 @@ private slots:
     void onPurchaseAdded(int userId);
     void onUserAdded();
     void onProductAdded();
+    void onUserDeleted();
+    void onProductDeleted();
+    void onPurchaseDeleted(int userId);
 
 private:
     QTabWidget *tabWidget;

@@ -6,8 +6,7 @@
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
-#include "../../../../include/EditData.h"
-#include <QtGui/qtextcursor.h>
+#include "../include/EditData.h"
 #include <QtCore/qmetatype.h>
 
 #if __has_include(<QtCore/qtmochelpers.h>)
@@ -40,8 +39,12 @@ namespace {
 struct qt_meta_stringdata_CLASSEditDataENDCLASS_t {};
 static constexpr auto qt_meta_stringdata_CLASSEditDataENDCLASS = QtMocHelpers::stringData(
     "EditData",
-    "loadUsers",
+    "userDeleted",
     "",
+    "productDeleted",
+    "purchaseDeleted",
+    "userId",
+    "loadUsers",
     "loadProducts",
     "loadPurchases",
     "onUserSelected",
@@ -56,44 +59,56 @@ static constexpr auto qt_meta_stringdata_CLASSEditDataENDCLASS = QtMocHelpers::s
 );
 #else  // !QT_MOC_HAS_STRING_DATA
 struct qt_meta_stringdata_CLASSEditDataENDCLASS_t {
-    uint offsetsAndSizes[28];
+    uint offsetsAndSizes[36];
     char stringdata0[9];
-    char stringdata1[10];
+    char stringdata1[12];
     char stringdata2[1];
-    char stringdata3[13];
-    char stringdata4[14];
-    char stringdata5[15];
-    char stringdata6[18];
-    char stringdata7[19];
-    char stringdata8[9];
-    char stringdata9[12];
-    char stringdata10[13];
-    char stringdata11[11];
-    char stringdata12[14];
-    char stringdata13[15];
+    char stringdata3[15];
+    char stringdata4[16];
+    char stringdata5[7];
+    char stringdata6[10];
+    char stringdata7[13];
+    char stringdata8[14];
+    char stringdata9[15];
+    char stringdata10[18];
+    char stringdata11[19];
+    char stringdata12[9];
+    char stringdata13[12];
+    char stringdata14[13];
+    char stringdata15[11];
+    char stringdata16[14];
+    char stringdata17[15];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_CLASSEditDataENDCLASS_t::offsetsAndSizes) + ofs), len 
 Q_CONSTINIT static const qt_meta_stringdata_CLASSEditDataENDCLASS_t qt_meta_stringdata_CLASSEditDataENDCLASS = {
     {
         QT_MOC_LITERAL(0, 8),  // "EditData"
-        QT_MOC_LITERAL(9, 9),  // "loadUsers"
-        QT_MOC_LITERAL(19, 0),  // ""
-        QT_MOC_LITERAL(20, 12),  // "loadProducts"
-        QT_MOC_LITERAL(33, 13),  // "loadPurchases"
-        QT_MOC_LITERAL(47, 14),  // "onUserSelected"
-        QT_MOC_LITERAL(62, 17),  // "onProductSelected"
-        QT_MOC_LITERAL(80, 18),  // "onPurchaseSelected"
-        QT_MOC_LITERAL(99, 8),  // "saveUser"
-        QT_MOC_LITERAL(108, 11),  // "saveProduct"
-        QT_MOC_LITERAL(120, 12),  // "savePurchase"
-        QT_MOC_LITERAL(133, 10),  // "deleteUser"
-        QT_MOC_LITERAL(144, 13),  // "deleteProduct"
-        QT_MOC_LITERAL(158, 14)   // "deletePurchase"
+        QT_MOC_LITERAL(9, 11),  // "userDeleted"
+        QT_MOC_LITERAL(21, 0),  // ""
+        QT_MOC_LITERAL(22, 14),  // "productDeleted"
+        QT_MOC_LITERAL(37, 15),  // "purchaseDeleted"
+        QT_MOC_LITERAL(53, 6),  // "userId"
+        QT_MOC_LITERAL(60, 9),  // "loadUsers"
+        QT_MOC_LITERAL(70, 12),  // "loadProducts"
+        QT_MOC_LITERAL(83, 13),  // "loadPurchases"
+        QT_MOC_LITERAL(97, 14),  // "onUserSelected"
+        QT_MOC_LITERAL(112, 17),  // "onProductSelected"
+        QT_MOC_LITERAL(130, 18),  // "onPurchaseSelected"
+        QT_MOC_LITERAL(149, 8),  // "saveUser"
+        QT_MOC_LITERAL(158, 11),  // "saveProduct"
+        QT_MOC_LITERAL(170, 12),  // "savePurchase"
+        QT_MOC_LITERAL(183, 10),  // "deleteUser"
+        QT_MOC_LITERAL(194, 13),  // "deleteProduct"
+        QT_MOC_LITERAL(208, 14)   // "deletePurchase"
     },
     "EditData",
-    "loadUsers",
+    "userDeleted",
     "",
+    "productDeleted",
+    "purchaseDeleted",
+    "userId",
+    "loadUsers",
     "loadProducts",
     "loadPurchases",
     "onUserSelected",
@@ -116,26 +131,36 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSEditDataENDCLASS[] = {
       11,       // revision
        0,       // classname
        0,    0, // classinfo
-      12,   14, // methods
+      15,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
        0,       // flags
-       0,       // signalCount
+       3,       // signalCount
+
+ // signals: name, argc, parameters, tag, flags, initial metatype offsets
+       1,    0,  104,    2, 0x06,    1 /* Public */,
+       3,    0,  105,    2, 0x06,    2 /* Public */,
+       4,    1,  106,    2, 0x06,    3 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    0,   86,    2, 0x0a,    1 /* Public */,
-       3,    0,   87,    2, 0x0a,    2 /* Public */,
-       4,    0,   88,    2, 0x0a,    3 /* Public */,
-       5,    0,   89,    2, 0x08,    4 /* Private */,
-       6,    0,   90,    2, 0x08,    5 /* Private */,
-       7,    0,   91,    2, 0x08,    6 /* Private */,
-       8,    0,   92,    2, 0x08,    7 /* Private */,
-       9,    0,   93,    2, 0x08,    8 /* Private */,
-      10,    0,   94,    2, 0x08,    9 /* Private */,
-      11,    0,   95,    2, 0x08,   10 /* Private */,
-      12,    0,   96,    2, 0x08,   11 /* Private */,
-      13,    0,   97,    2, 0x08,   12 /* Private */,
+       6,    0,  109,    2, 0x0a,    5 /* Public */,
+       7,    0,  110,    2, 0x0a,    6 /* Public */,
+       8,    0,  111,    2, 0x0a,    7 /* Public */,
+       9,    0,  112,    2, 0x08,    8 /* Private */,
+      10,    0,  113,    2, 0x08,    9 /* Private */,
+      11,    0,  114,    2, 0x08,   10 /* Private */,
+      12,    0,  115,    2, 0x08,   11 /* Private */,
+      13,    0,  116,    2, 0x08,   12 /* Private */,
+      14,    0,  117,    2, 0x08,   13 /* Private */,
+      15,    0,  118,    2, 0x08,   14 /* Private */,
+      16,    0,  119,    2, 0x08,   15 /* Private */,
+      17,    0,  120,    2, 0x08,   16 /* Private */,
+
+ // signals: parameters
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::Int,    5,
 
  // slots: parameters
     QMetaType::Void,
@@ -163,6 +188,13 @@ Q_CONSTINIT const QMetaObject EditData::staticMetaObject = { {
     qt_incomplete_metaTypeArray<qt_meta_stringdata_CLASSEditDataENDCLASS_t,
         // Q_OBJECT / Q_GADGET
         QtPrivate::TypeAndForceComplete<EditData, std::true_type>,
+        // method 'userDeleted'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'productDeleted'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'purchaseDeleted'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'loadUsers'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'loadProducts'
@@ -197,22 +229,47 @@ void EditData::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
         auto *_t = static_cast<EditData *>(_o);
         (void)_t;
         switch (_id) {
-        case 0: _t->loadUsers(); break;
-        case 1: _t->loadProducts(); break;
-        case 2: _t->loadPurchases(); break;
-        case 3: _t->onUserSelected(); break;
-        case 4: _t->onProductSelected(); break;
-        case 5: _t->onPurchaseSelected(); break;
-        case 6: _t->saveUser(); break;
-        case 7: _t->saveProduct(); break;
-        case 8: _t->savePurchase(); break;
-        case 9: _t->deleteUser(); break;
-        case 10: _t->deleteProduct(); break;
-        case 11: _t->deletePurchase(); break;
+        case 0: _t->userDeleted(); break;
+        case 1: _t->productDeleted(); break;
+        case 2: _t->purchaseDeleted((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 3: _t->loadUsers(); break;
+        case 4: _t->loadProducts(); break;
+        case 5: _t->loadPurchases(); break;
+        case 6: _t->onUserSelected(); break;
+        case 7: _t->onProductSelected(); break;
+        case 8: _t->onPurchaseSelected(); break;
+        case 9: _t->saveUser(); break;
+        case 10: _t->saveProduct(); break;
+        case 11: _t->savePurchase(); break;
+        case 12: _t->deleteUser(); break;
+        case 13: _t->deleteProduct(); break;
+        case 14: _t->deletePurchase(); break;
         default: ;
         }
+    } else if (_c == QMetaObject::IndexOfMethod) {
+        int *result = reinterpret_cast<int *>(_a[0]);
+        {
+            using _t = void (EditData::*)();
+            if (_t _q_method = &EditData::userDeleted; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 0;
+                return;
+            }
+        }
+        {
+            using _t = void (EditData::*)();
+            if (_t _q_method = &EditData::productDeleted; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 1;
+                return;
+            }
+        }
+        {
+            using _t = void (EditData::*)(int );
+            if (_t _q_method = &EditData::purchaseDeleted; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 2;
+                return;
+            }
+        }
     }
-    (void)_a;
 }
 
 const QMetaObject *EditData::metaObject() const
@@ -234,14 +291,33 @@ int EditData::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 12)
+        if (_id < 15)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 12;
+        _id -= 15;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 12)
+        if (_id < 15)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 12;
+        _id -= 15;
     }
     return _id;
+}
+
+// SIGNAL 0
+void EditData::userDeleted()
+{
+    QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
+}
+
+// SIGNAL 1
+void EditData::productDeleted()
+{
+    QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+}
+
+// SIGNAL 2
+void EditData::purchaseDeleted(int _t1)
+{
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
+    QMetaObject::activate(this, &staticMetaObject, 2, _a);
 }
 QT_WARNING_POP
