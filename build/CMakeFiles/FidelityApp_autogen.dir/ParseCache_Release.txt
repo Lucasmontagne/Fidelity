@@ -2,6 +2,7 @@
 E:/Dev/Fidelity/src/AddPurchase.cpp
 E:/Dev/Fidelity/src/main.cpp
 E:/Dev/Fidelity/src/Database.cpp
+E:/Dev/Fidelity/src/MainWindow.cpp
 E:/Dev/Fidelity/include/AddPurchase.h
  mmc:Q_OBJECT
  mdp:C:/Qt/6.5.0/msvc2019_64/include/QtCore/q20memory.h
@@ -162,7 +163,6 @@ E:/Dev/Fidelity/include/AddPurchase.h
  mdp:C:/Qt/6.5.0/msvc2019_64/include/QtWidgets/qtwidgetsglobal.h
  mdp:C:/Qt/6.5.0/msvc2019_64/include/QtWidgets/qwidget.h
  mdp:E:/Dev/Fidelity/include/AddPurchase.h
-E:/Dev/Fidelity/src/MainWindow.cpp
 E:/Dev/Fidelity/src/ProductRegistration.cpp
 E:/Dev/Fidelity/include/MainWindow.h
  mmc:Q_OBJECT

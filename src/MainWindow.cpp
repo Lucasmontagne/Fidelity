@@ -6,6 +6,7 @@
 #include "EditData.h"
 #include <QApplication>
 #include <QScreen>
+#include <QIcon>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget = new QTabWidget;
@@ -16,6 +17,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget->addTab(new EditData, "Modifier Données");
     setCentralWidget(tabWidget);
     setWindowTitle("Fidelity");
+    setWindowIcon(QIcon(":/Logo4.png"));
     setMinimumSize(800, 600);
     resize(900, 700);
 

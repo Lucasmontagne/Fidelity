@@ -24,6 +24,7 @@ add_executable(FidelityApp
     include/AddPurchase.h
     include/UserDetails.h
     include/EditData.h
+    resources/resources.qrc
 )
 
 target_include_directories(FidelityApp PRIVATE include)
