@@ -289,6 +289,12 @@
 			null
 		],
 		[
+			"E:/Dev/Fidelity/include/EditData.h",
+			"MU",
+			"6YEA5652QU/moc_EditData.cpp",
+			null
+		],
+		[
 			"E:/Dev/Fidelity/include/MainWindow.h",
 			"MU",
 			"6YEA5652QU/moc_MainWindow.cpp",
@@ -462,6 +468,7 @@
 	[
 		[ "E:/Dev/Fidelity/src/AddPurchase.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/Database.cpp", "MU", null ],
+		[ "E:/Dev/Fidelity/src/EditData.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/MainWindow.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/ProductRegistration.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/UserDetails.cpp", "MU", null ],

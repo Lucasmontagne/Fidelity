@@ -3,6 +3,7 @@
 #include "ProductRegistration.h"
 #include "AddPurchase.h"
 #include "UserDetails.h"
+#include "EditData.h"
 #include <QApplication>
 #include <QScreen>
 
@@ -12,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget->addTab(new ProductRegistration, "Nouvel article");
     tabWidget->addTab(new AddPurchase, "Associer Achat");
     tabWidget->addTab(new UserDetails, "Résumé Achats");
+    tabWidget->addTab(new EditData, "Modifier Données");
     setCentralWidget(tabWidget);
     setWindowTitle("Fidelity");
     setMinimumSize(800, 600);
