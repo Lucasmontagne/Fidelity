@@ -49,6 +49,7 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     userEmailEdit = new QLineEdit;
     userEmailEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
     userEditLayout->addWidget(userEmailEdit);
+    userEditLayout->addStretch();
 
     QHBoxLayout *userButtonLayout = new QHBoxLayout;
     saveUserButton = new QPushButton("Sauvegarder");
@@ -94,6 +95,7 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     productPriceEdit = new QLineEdit;
     productPriceEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
     productEditLayout->addWidget(productPriceEdit);
+    productEditLayout->addStretch();
 
     QHBoxLayout *productButtonLayout = new QHBoxLayout;
     saveProductButton = new QPushButton("Sauvegarder");

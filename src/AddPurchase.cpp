@@ -54,11 +54,12 @@ AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
 void AddPurchase::loadUsers() {
     userCombo->clear();
     QSqlQuery query(Database::qdb());
-    query.exec("SELECT id, name FROM users");
+    query.exec("SELECT id, name, email FROM users");
     while (query.next()) {
         int id = query.value(0).toInt();
         QString name = query.value(1).toString();
-        userCombo->addItem(name, id);
+        QString email = query.value(2).toString();
+        userCombo->addItem(name + " (" + email + ")", id);
     }
 }
 
