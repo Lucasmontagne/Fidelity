@@ -29,7 +29,7 @@ void ProductRegistration::registerProduct() {
         return;
     }
 
-    QSqlQuery query(Database::db());
+    QSqlQuery query(Database::qdb());
     query.prepare("INSERT INTO products (name, price) VALUES (?, ?)");
     query.addBindValue(name);
     query.addBindValue(price);

@@ -27,7 +27,7 @@ void UserRegistration::registerUser() {
         return;
     }
 
-    QSqlQuery query(Database::db());
+    QSqlQuery query(Database::qdb());
     query.prepare("INSERT INTO users (name, email) VALUES (?, ?)");
     query.addBindValue(name);
     query.addBindValue(email);

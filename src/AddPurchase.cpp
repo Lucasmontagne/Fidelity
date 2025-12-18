@@ -24,7 +24,7 @@ AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
 
 void AddPurchase::loadUsers() {
     userCombo->clear();
-    QSqlQuery query(Database::db());
+    QSqlQuery query(Database::qdb());
     query.exec("SELECT id, name FROM users");
     while (query.next()) {
         int id = query.value(0).toInt();
@@ -35,7 +35,7 @@ void AddPurchase::loadUsers() {
 
 void AddPurchase::loadProducts() {
     productCombo->clear();
-    QSqlQuery query(Database::db());
+    QSqlQuery query(Database::qdb());
     query.exec("SELECT id, name FROM products");
     while (query.next()) {
         int id = query.value(0).toInt();
@@ -54,7 +54,7 @@ void AddPurchase::addPurchase() {
     int productId = productCombo->currentData().toInt();
     QString date = QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss");
 
-    QSqlQuery query(Database::db());
+    QSqlQuery query(Database::qdb());
     query.prepare("INSERT INTO purchases (user_id, product_id, date) VALUES (?, ?, ?)");
     query.addBindValue(userId);
     query.addBindValue(productId);

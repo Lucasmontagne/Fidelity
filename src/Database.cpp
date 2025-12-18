@@ -1,5 +1,7 @@
 #include "Database.h"
 #include <iostream>
+#include <QSqlDatabase>
+#include <QSqlError>
 
 static sqlite3* db_instance = nullptr;
 
@@ -20,9 +22,21 @@ bool Database::connect() {
         return false;
     }
 
+    // Set up QSqlDatabase
+    QSqlDatabase qdb = QSqlDatabase::addDatabase("QSQLITE");
+    qdb.setDatabaseName("fidelity.db");
+    if (!qdb.open()) {
+        std::cerr << "Cannot open QSqlDatabase: " << qdb.lastError().text().toStdString() << std::endl;
+        return false;
+    }
+
     return true;
 }
 
 sqlite3* Database::db() {
     return db_instance;
+}
+
+QSqlDatabase Database::qdb() {
+    return QSqlDatabase::database();
 }

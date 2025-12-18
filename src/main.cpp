@@ -1,4 +1,6 @@
 #include "Database.h"
+#include <QApplication>
+#include "MainWindow.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -180,39 +182,15 @@ void addPurchase() {
     sqlite3_finalize(stmt);
 }
 
-int main() {
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+
     if (!Database::connect()) {
         return 1;
     }
 
-    while (true) {
-        std::cout << "\nFidelity App Menu:" << std::endl;
-        std::cout << "1. Register User" << std::endl;
-        std::cout << "2. Register Product" << std::endl;
-        std::cout << "3. Add Purchase" << std::endl;
-        std::cout << "4. Exit" << std::endl;
-        std::cout << "Choose an option: ";
+    MainWindow window;
+    window.show();
 
-        int choice;
-        std::cin >> choice;
-        std::cin.ignore(); // ignore newline
-
-        switch (choice) {
-        case 1:
-            registerUser();
-            break;
-        case 2:
-            registerProduct();
-            break;
-        case 3:
-            addPurchase();
-            break;
-        case 4:
-            return 0;
-        default:
-            std::cout << "Invalid option" << std::endl;
-        }
-    }
-
-    return 0;
+    return app.exec();
 }
