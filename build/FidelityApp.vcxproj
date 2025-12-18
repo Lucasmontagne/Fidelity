@@ -415,7 +415,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ClCompile Include="E:\Dev\Fidelity\src\main.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\Database.cpp" />
-    <ClCompile Include="E:\Dev\Fidelity\src\sqlite3.c" />
     <ClCompile Include="E:\Dev\Fidelity\src\MainWindow.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\UserRegistration.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\ProductRegistration.cpp" />

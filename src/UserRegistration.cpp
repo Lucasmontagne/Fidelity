@@ -7,13 +7,13 @@
 
 UserRegistration::UserRegistration(QWidget *parent) : QWidget(parent) {
     QVBoxLayout *layout = new QVBoxLayout;
-    layout->addWidget(new QLabel("Name:"));
+    layout->addWidget(new QLabel("Nom du client :"));
     nameEdit = new QLineEdit;
     layout->addWidget(nameEdit);
-    layout->addWidget(new QLabel("Email:"));
+    layout->addWidget(new QLabel("Email :"));
     emailEdit = new QLineEdit;
     layout->addWidget(emailEdit);
-    registerButton = new QPushButton("Register");
+    registerButton = new QPushButton("Enregistrer");
     connect(registerButton, &QPushButton::clicked, this, &UserRegistration::registerUser);
     layout->addWidget(registerButton);
     setLayout(layout);

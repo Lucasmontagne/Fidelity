@@ -12,7 +12,6 @@ set(CMAKE_AUTOUIC ON)
 add_executable(FidelityApp 
     src/main.cpp 
     src/Database.cpp
-    src/sqlite3.c
     src/MainWindow.cpp
     src/UserRegistration.cpp
     src/ProductRegistration.cpp

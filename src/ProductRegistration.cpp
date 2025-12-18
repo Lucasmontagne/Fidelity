@@ -7,13 +7,13 @@
 
 ProductRegistration::ProductRegistration(QWidget *parent) : QWidget(parent) {
     QVBoxLayout *layout = new QVBoxLayout;
-    layout->addWidget(new QLabel("Product Name:"));
+    layout->addWidget(new QLabel("Nom du produit:"));
     nameEdit = new QLineEdit;
     layout->addWidget(nameEdit);
-    layout->addWidget(new QLabel("Price:"));
+    layout->addWidget(new QLabel("Prix :"));
     priceEdit = new QLineEdit;
     layout->addWidget(priceEdit);
-    registerButton = new QPushButton("Register");
+    registerButton = new QPushButton("Enregistrer");
     connect(registerButton, &QPushButton::clicked, this, &ProductRegistration::registerProduct);
     layout->addWidget(registerButton);
     setLayout(layout);

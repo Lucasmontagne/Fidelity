@@ -11,21 +11,21 @@ UserDetails::UserDetails(QWidget *parent) : QWidget(parent) {
 
     // Left side: User list
     QVBoxLayout *leftLayout = new QVBoxLayout;
-    leftLayout->addWidget(new QLabel("Select User:"));
+    leftLayout->addWidget(new QLabel("Sélectionner un client :"));
     userList = new QListWidget;
     leftLayout->addWidget(userList);
     mainLayout->addLayout(leftLayout);
 
     // Right side: Purchase details
     QVBoxLayout *rightLayout = new QVBoxLayout;
-    rightLayout->addWidget(new QLabel("Purchases:"));
+    rightLayout->addWidget(new QLabel("Achats :"));
     purchaseTable = new QTableWidget;
     purchaseTable->setColumnCount(4);
-    purchaseTable->setHorizontalHeaderLabels({"Product", "Price", "Date", "ID"});
+    purchaseTable->setHorizontalHeaderLabels({"Produit", "Prix", "Date", "ID"});
     purchaseTable->horizontalHeader()->setStretchLastSection(true);
     rightLayout->addWidget(purchaseTable);
 
-    totalLabel = new QLabel("Total: $0.00");
+    totalLabel = new QLabel("Total: €0.00");
     rightLayout->addWidget(totalLabel);
 
     mainLayout->addLayout(rightLayout);
@@ -79,7 +79,7 @@ void UserDetails::loadPurchases(int userId) {
         int purchaseId = query.value(3).toInt();
 
         purchaseTable->setItem(row, 0, new QTableWidgetItem(productName));
-        purchaseTable->setItem(row, 1, new QTableWidgetItem(QString("$%1").arg(price, 0, 'f', 2)));
+        purchaseTable->setItem(row, 1, new QTableWidgetItem(QString("€%1").arg(price, 0, 'f', 2)));
         purchaseTable->setItem(row, 2, new QTableWidgetItem(date));
         purchaseTable->setItem(row, 3, new QTableWidgetItem(QString::number(purchaseId)));
 
@@ -87,5 +87,5 @@ void UserDetails::loadPurchases(int userId) {
         row++;
     }
 
-    totalLabel->setText(QString("Total: $%1").arg(total, 0, 'f', 2));
+    totalLabel->setText(QString("Total : €%1").arg(total, 0, 'f', 2));
 }

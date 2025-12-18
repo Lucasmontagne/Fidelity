@@ -10,9 +10,6 @@
     <ClCompile Include="E:\Dev\Fidelity\src\Database.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="E:\Dev\Fidelity\src\sqlite3.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="E:\Dev\Fidelity\src\MainWindow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

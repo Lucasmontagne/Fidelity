@@ -8,13 +8,13 @@
 
 AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
     QVBoxLayout *layout = new QVBoxLayout;
-    layout->addWidget(new QLabel("Select User:"));
+    layout->addWidget(new QLabel("Client :"));
     userCombo = new QComboBox;
     layout->addWidget(userCombo);
-    layout->addWidget(new QLabel("Select Product:"));
+    layout->addWidget(new QLabel("Produit :"));
     productCombo = new QComboBox;
     layout->addWidget(productCombo);
-    addButton = new QPushButton("Add Purchase");
+    addButton = new QPushButton("Associer");
     connect(addButton, &QPushButton::clicked, this, &AddPurchase::addPurchase);
     layout->addWidget(addButton);
     setLayout(layout);
