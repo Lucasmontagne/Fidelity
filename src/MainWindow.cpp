@@ -10,12 +10,15 @@
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget = new QTabWidget;
+    userDetailsTab = new UserDetails;
+    addPurchaseTab = new AddPurchase;
     tabWidget->addTab(new UserRegistration, "Nouveau Client");
     tabWidget->addTab(new ProductRegistration, "Nouvel article");
-    tabWidget->addTab(new AddPurchase, "Associer Achat");
-    tabWidget->addTab(new UserDetails, "Résumé Achats");
+    tabWidget->addTab(addPurchaseTab, "Associer Achat");
+    tabWidget->addTab(userDetailsTab, "Résumé Achats");
     tabWidget->addTab(new EditData, "Modifier Données");
     setCentralWidget(tabWidget);
+    connect(addPurchaseTab, &AddPurchase::purchaseAdded, this, &MainWindow::onPurchaseAdded);
     setWindowTitle("Fidelity");
     setWindowIcon(QIcon(":/Logo4.png"));
     setMinimumSize(800, 600);
@@ -35,4 +38,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
         "QTabBar::tab:selected { background-color: white; font-weight: bold; }"
         "QTabBar::tab:hover { background-color: #f0f0f0; }"
     );
+}
+
+void MainWindow::onPurchaseAdded(int userId) {
+    tabWidget->setCurrentIndex(3); // Index of "Résumé Achats" tab
+    userDetailsTab->selectUser(userId);
 }

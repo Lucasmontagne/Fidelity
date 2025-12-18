@@ -90,6 +90,7 @@ void AddPurchase::addPurchase() {
     query.addBindValue(date);
     if (query.exec()) {
         QMessageBox::information(this, "Succès", "Achat associé avec succès");
+        emit purchaseAdded(userId);
     } else {
         QMessageBox::warning(this, "Erreur", "Échec de l'association de l'achat");
     }

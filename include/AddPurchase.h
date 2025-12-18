@@ -11,6 +11,9 @@ class AddPurchase : public QWidget {
 public:
     AddPurchase(QWidget *parent = nullptr);
 
+signals:
+    void purchaseAdded(int userId);
+
 private slots:
     void addPurchase();
     void loadUsers();

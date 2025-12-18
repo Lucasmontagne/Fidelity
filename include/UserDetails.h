@@ -11,6 +11,7 @@ class UserDetails : public QWidget {
 
 public:
     UserDetails(QWidget *parent = nullptr);
+    void selectUser(int userId);
 
 private slots:
     void loadUsers();

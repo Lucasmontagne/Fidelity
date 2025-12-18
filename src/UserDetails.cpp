@@ -128,3 +128,13 @@ void UserDetails::loadPurchases(int userId) {
 
     totalLabel->setText(QString("Total dépensé : €%1").arg(total, 0, 'f', 2));
 }
+
+void UserDetails::selectUser(int userId) {
+    for (int i = 0; i < userList->count(); ++i) {
+        QListWidgetItem *item = userList->item(i);
+        if (item->data(Qt::UserRole).toInt() == userId) {
+            userList->setCurrentRow(i);
+            break;
+        }
+    }
+}
