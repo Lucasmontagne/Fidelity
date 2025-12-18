@@ -1,0 +1,10 @@
+^E:\DEV\FIDELITY\BUILD\CMAKEFILES\3C68F9DFDE972ECD1B57AF08AB9535D5\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/Dev/Fidelity -BE:/Dev/Fidelity/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/Dev/Fidelity/build/FidelityApp.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
