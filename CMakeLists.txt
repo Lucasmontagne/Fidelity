@@ -17,10 +17,12 @@ add_executable(FidelityApp
     src/UserRegistration.cpp
     src/ProductRegistration.cpp
     src/AddPurchase.cpp
+    src/UserDetails.cpp
     include/MainWindow.h
     include/UserRegistration.h
     include/ProductRegistration.h
     include/AddPurchase.h
+    include/UserDetails.h
 )
 
 target_include_directories(FidelityApp PRIVATE include)

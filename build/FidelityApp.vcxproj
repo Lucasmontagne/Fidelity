@@ -420,10 +420,12 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="E:\Dev\Fidelity\src\UserRegistration.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\ProductRegistration.cpp" />
     <ClCompile Include="E:\Dev\Fidelity\src\AddPurchase.cpp" />
+    <ClCompile Include="E:\Dev\Fidelity\src\UserDetails.cpp" />
     <ClInclude Include="E:\Dev\Fidelity\include\MainWindow.h" />
     <ClInclude Include="E:\Dev\Fidelity\include\UserRegistration.h" />
     <ClInclude Include="E:\Dev\Fidelity\include\ProductRegistration.h" />
     <ClInclude Include="E:\Dev\Fidelity\include\AddPurchase.h" />
+    <ClInclude Include="E:\Dev\Fidelity\include\UserDetails.h" />
     <ClCompile Include="E:\Dev\Fidelity\build\FidelityApp_autogen\mocs_compilation_Release.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>

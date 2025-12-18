@@ -301,6 +301,12 @@
 			null
 		],
 		[
+			"E:/Dev/Fidelity/include/UserDetails.h",
+			"MU",
+			"6YEA5652QU/moc_UserDetails.cpp",
+			null
+		],
+		[
 			"E:/Dev/Fidelity/include/UserRegistration.h",
 			"MU",
 			"6YEA5652QU/moc_UserRegistration.cpp",
@@ -458,6 +464,7 @@
 		[ "E:/Dev/Fidelity/src/Database.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/MainWindow.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/ProductRegistration.cpp", "MU", null ],
+		[ "E:/Dev/Fidelity/src/UserDetails.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/UserRegistration.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/main.cpp", "MU", null ],
 		[ "E:/Dev/Fidelity/src/sqlite3.c", "MU", null ]

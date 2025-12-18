@@ -25,6 +25,9 @@
     <ClCompile Include="E:\Dev\Fidelity\src\AddPurchase.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="E:\Dev\Fidelity\src\UserDetails.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="E:\Dev\Fidelity\build\FidelityApp_autogen\mocs_compilation_Release.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -46,6 +49,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="E:\Dev\Fidelity\include\AddPurchase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\Dev\Fidelity\include\UserDetails.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

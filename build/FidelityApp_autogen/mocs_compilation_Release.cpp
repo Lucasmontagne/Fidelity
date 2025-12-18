@@ -2,4 +2,5 @@
 #include <6YEA5652QU/moc_AddPurchase.cpp>
 #include <6YEA5652QU/moc_MainWindow.cpp>
 #include <6YEA5652QU/moc_ProductRegistration.cpp>
+#include <6YEA5652QU/moc_UserDetails.cpp>
 #include <6YEA5652QU/moc_UserRegistration.cpp>
