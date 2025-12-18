@@ -14,10 +14,12 @@ public:
 signals:
     void purchaseAdded(int userId);
 
-private slots:
-    void addPurchase();
+public slots:
     void loadUsers();
     void loadProducts();
+
+private slots:
+    void addPurchase();
 
 private:
     QComboBox *userCombo;

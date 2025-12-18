@@ -10,15 +10,20 @@
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget = new QTabWidget;
-    userDetailsTab = new UserDetails;
+    userRegistrationTab = new UserRegistration;
+    productRegistrationTab = new ProductRegistration;
     addPurchaseTab = new AddPurchase;
-    tabWidget->addTab(new UserRegistration, "Nouveau Client");
-    tabWidget->addTab(new ProductRegistration, "Nouvel article");
+    userDetailsTab = new UserDetails;
+    editDataTab = new EditData;
+    tabWidget->addTab(userRegistrationTab, "Nouveau Client");
+    tabWidget->addTab(productRegistrationTab, "Nouvel article");
     tabWidget->addTab(addPurchaseTab, "Associer Achat");
     tabWidget->addTab(userDetailsTab, "Résumé Achats");
-    tabWidget->addTab(new EditData, "Modifier Données");
+    tabWidget->addTab(editDataTab, "Modifier Données");
     setCentralWidget(tabWidget);
     connect(addPurchaseTab, &AddPurchase::purchaseAdded, this, &MainWindow::onPurchaseAdded);
+    connect(userRegistrationTab, &UserRegistration::userAdded, this, &MainWindow::onUserAdded);
+    connect(productRegistrationTab, &ProductRegistration::productAdded, this, &MainWindow::onProductAdded);
     setWindowTitle("Fidelity");
     setWindowIcon(QIcon(":/Logo4.png"));
     setMinimumSize(800, 600);
@@ -43,4 +48,15 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
 void MainWindow::onPurchaseAdded(int userId) {
     tabWidget->setCurrentIndex(3); // Index of "Résumé Achats" tab
     userDetailsTab->selectUser(userId);
+}
+
+void MainWindow::onUserAdded() {
+    addPurchaseTab->loadUsers();
+    userDetailsTab->loadUsers();
+    editDataTab->loadUsers();
+}
+
+void MainWindow::onProductAdded() {
+    addPurchaseTab->loadProducts();
+    editDataTab->loadProducts();
 }

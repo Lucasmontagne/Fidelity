@@ -13,8 +13,10 @@ public:
     UserDetails(QWidget *parent = nullptr);
     void selectUser(int userId);
 
-private slots:
+public slots:
     void loadUsers();
+
+private slots:
     void onUserSelected();
     void loadPurchases(int userId);
 

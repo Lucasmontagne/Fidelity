@@ -6,6 +6,9 @@
 
 class UserDetails;
 class AddPurchase;
+class UserRegistration;
+class ProductRegistration;
+class EditData;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -15,11 +18,16 @@ public:
 
 private slots:
     void onPurchaseAdded(int userId);
+    void onUserAdded();
+    void onProductAdded();
 
 private:
     QTabWidget *tabWidget;
     UserDetails *userDetailsTab;
     AddPurchase *addPurchaseTab;
+    UserRegistration *userRegistrationTab;
+    ProductRegistration *productRegistrationTab;
+    EditData *editDataTab;
 };
 
 #endif

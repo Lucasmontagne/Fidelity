@@ -15,10 +15,12 @@ class EditData : public QWidget {
 public:
     EditData(QWidget *parent = nullptr);
 
-private slots:
+public slots:
     void loadUsers();
     void loadProducts();
     void loadPurchases();
+
+private slots:
     void onUserSelected();
     void onProductSelected();
     void onPurchaseSelected();

@@ -68,6 +68,7 @@ void ProductRegistration::registerProduct() {
         QMessageBox::information(this, "Succès", "Article enregistré avec succès");
         nameEdit->clear();
         priceEdit->clear();
+        emit productAdded();
     } else {
         QMessageBox::warning(this, "Erreur", "Échec de l'enregistrement de l'article");
     }

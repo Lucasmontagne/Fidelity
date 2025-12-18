@@ -66,6 +66,7 @@ void UserRegistration::registerUser() {
         QMessageBox::information(this, "Succès", "Client enregistré avec succès");
         nameEdit->clear();
         emailEdit->clear();
+        emit userAdded();
     } else {
         QMessageBox::warning(this, "Erreur", "Échec de l'enregistrement du client");
     }

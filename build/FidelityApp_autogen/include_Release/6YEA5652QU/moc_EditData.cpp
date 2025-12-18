@@ -124,9 +124,9 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSEditDataENDCLASS[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    0,   86,    2, 0x08,    1 /* Private */,
-       3,    0,   87,    2, 0x08,    2 /* Private */,
-       4,    0,   88,    2, 0x08,    3 /* Private */,
+       1,    0,   86,    2, 0x0a,    1 /* Public */,
+       3,    0,   87,    2, 0x0a,    2 /* Public */,
+       4,    0,   88,    2, 0x0a,    3 /* Public */,
        5,    0,   89,    2, 0x08,    4 /* Private */,
        6,    0,   90,    2, 0x08,    5 /* Private */,
        7,    0,   91,    2, 0x08,    6 /* Private */,

@@ -11,6 +11,9 @@ class ProductRegistration : public QWidget {
 public:
     ProductRegistration(QWidget *parent = nullptr);
 
+signals:
+    void productAdded();
+
 private slots:
     void registerProduct();
 

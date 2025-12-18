@@ -11,6 +11,9 @@ class UserRegistration : public QWidget {
 public:
     UserRegistration(QWidget *parent = nullptr);
 
+signals:
+    void userAdded();
+
 private slots:
     void registerUser();
 

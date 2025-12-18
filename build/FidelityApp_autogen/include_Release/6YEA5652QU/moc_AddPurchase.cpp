@@ -42,9 +42,9 @@ static constexpr auto qt_meta_stringdata_CLASSAddPurchaseENDCLASS = QtMocHelpers
     "purchaseAdded",
     "",
     "userId",
-    "addPurchase",
     "loadUsers",
-    "loadProducts"
+    "loadProducts",
+    "addPurchase"
 );
 #else  // !QT_MOC_HAS_STRING_DATA
 struct qt_meta_stringdata_CLASSAddPurchaseENDCLASS_t {
@@ -53,9 +53,9 @@ struct qt_meta_stringdata_CLASSAddPurchaseENDCLASS_t {
     char stringdata1[14];
     char stringdata2[1];
     char stringdata3[7];
-    char stringdata4[12];
-    char stringdata5[10];
-    char stringdata6[13];
+    char stringdata4[10];
+    char stringdata5[13];
+    char stringdata6[12];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_CLASSAddPurchaseENDCLASS_t::offsetsAndSizes) + ofs), len 
@@ -65,17 +65,17 @@ Q_CONSTINIT static const qt_meta_stringdata_CLASSAddPurchaseENDCLASS_t qt_meta_s
         QT_MOC_LITERAL(12, 13),  // "purchaseAdded"
         QT_MOC_LITERAL(26, 0),  // ""
         QT_MOC_LITERAL(27, 6),  // "userId"
-        QT_MOC_LITERAL(34, 11),  // "addPurchase"
-        QT_MOC_LITERAL(46, 9),  // "loadUsers"
-        QT_MOC_LITERAL(56, 12)   // "loadProducts"
+        QT_MOC_LITERAL(34, 9),  // "loadUsers"
+        QT_MOC_LITERAL(44, 12),  // "loadProducts"
+        QT_MOC_LITERAL(57, 11)   // "addPurchase"
     },
     "AddPurchase",
     "purchaseAdded",
     "",
     "userId",
-    "addPurchase",
     "loadUsers",
-    "loadProducts"
+    "loadProducts",
+    "addPurchase"
 };
 #undef QT_MOC_LITERAL
 #endif // !QT_MOC_HAS_STRING_DATA
@@ -98,8 +98,8 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSAddPurchaseENDCLASS[] = {
        1,    1,   38,    2, 0x06,    1 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       4,    0,   41,    2, 0x08,    3 /* Private */,
-       5,    0,   42,    2, 0x08,    4 /* Private */,
+       4,    0,   41,    2, 0x0a,    3 /* Public */,
+       5,    0,   42,    2, 0x0a,    4 /* Public */,
        6,    0,   43,    2, 0x08,    5 /* Private */,
 
  // signals: parameters
@@ -125,11 +125,11 @@ Q_CONSTINIT const QMetaObject AddPurchase::staticMetaObject = { {
         // method 'purchaseAdded'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
-        // method 'addPurchase'
-        QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'loadUsers'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'loadProducts'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'addPurchase'
         QtPrivate::TypeAndForceComplete<void, std::false_type>
     >,
     nullptr
@@ -142,9 +142,9 @@ void AddPurchase::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
         (void)_t;
         switch (_id) {
         case 0: _t->purchaseAdded((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 1: _t->addPurchase(); break;
-        case 2: _t->loadUsers(); break;
-        case 3: _t->loadProducts(); break;
+        case 1: _t->loadUsers(); break;
+        case 2: _t->loadProducts(); break;
+        case 3: _t->addPurchase(); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
