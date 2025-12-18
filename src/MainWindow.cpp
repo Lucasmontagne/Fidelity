@@ -30,7 +30,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     connect(tabWidget, &QTabWidget::currentChanged, this, &MainWindow::onTabChanged);
     setWindowTitle("Fidelity");
     setWindowIcon(QIcon(":/Logo4.png"));
-    setMinimumSize(800, 600);
+    setMinimumSize(1000, 600);
     resize(900, 700);
 
     // Center the window
@@ -47,10 +47,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
         "QTabBar::tab:selected { background-color: white; font-weight: bold; }"
         "QTabBar::tab:hover { background-color: #f0f0f0; }"
     );
+    addPurchaseTab->resetCombos();
 }
 
 void MainWindow::onPurchaseAdded(int userId) {
-    tabWidget->setCurrentIndex(3); // Index of "Résumé Achats" tab
+    tabWidget->setCurrentIndex(1); // Index of "Résumé des achats" tab
     userDetailsTab->selectUser(userId);
     userDetailsTab->refreshCurrentPurchases(); // Refresh purchases for the selected user
     editDataTab->loadPurchases(); // Refresh purchase table in edit data
@@ -88,7 +89,7 @@ void MainWindow::onPurchaseDeleted(int userId) {
 }
 
 void MainWindow::onTabChanged(int index) {
-    if (index == 2) { // Index of "Associer Achat" tab
+    if (index == 0) { // Index of "Associer un achat" tab
         addPurchaseTab->resetCombos();
     }
 }

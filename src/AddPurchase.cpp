@@ -66,11 +66,12 @@ void AddPurchase::loadUsers() {
 void AddPurchase::loadProducts() {
     productCombo->clear();
     QSqlQuery query(Database::qdb());
-    query.exec("SELECT id, name FROM products");
+    query.exec("SELECT id, name, price FROM products");
     while (query.next()) {
         int id = query.value(0).toInt();
         QString name = query.value(1).toString();
-        productCombo->addItem(name, id);
+        double price = query.value(2).toDouble();
+        productCombo->addItem(name + " (" + QString::number(price) + "€)", id);
     }
 }
 
