@@ -55,7 +55,7 @@ UserDetails::UserDetails(QWidget *parent) : QWidget(parent) {
         "QTableWidget { border: 1px solid #ccc; border-radius: 4px; background-color: white; gridline-color: #ddd; }"
         "QHeaderView::section { background-color: #f5f5f5; padding: 8px; border: 1px solid #ccc; font-weight: bold; }"
         "QTableWidget::item { padding: 8px; border-bottom: 1px solid #eee; }"
-        "QTableWidget::item:selected { background-color: #e3f2fd; }"
+        "QTableWidget::item:selected { background-color: #e3f2fd; color: #1976D2; }"
     );
     purchaseTable->setAlternatingRowColors(true);
     purchaseTable->setSelectionBehavior(QAbstractItemView::SelectRows);
