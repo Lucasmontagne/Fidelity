@@ -17,6 +17,7 @@ signals:
 public slots:
     void loadUsers();
     void loadProducts();
+    void resetCombos();
 
 private slots:
     void addPurchase();

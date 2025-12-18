@@ -95,3 +95,8 @@ void AddPurchase::addPurchase() {
         QMessageBox::warning(this, "Erreur", "Échec de l'association de l'achat");
     }
 }
+
+void AddPurchase::resetCombos() {
+    userCombo->setCurrentIndex(-1);
+    productCombo->setCurrentIndex(-1);
+}

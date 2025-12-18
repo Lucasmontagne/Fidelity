@@ -27,6 +27,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     connect(editDataTab, &EditData::userDeleted, this, &MainWindow::onUserDeleted);
     connect(editDataTab, &EditData::productDeleted, this, &MainWindow::onProductDeleted);
     connect(editDataTab, &EditData::purchaseDeleted, this, &MainWindow::onPurchaseDeleted);
+    connect(tabWidget, &QTabWidget::currentChanged, this, &MainWindow::onTabChanged);
     setWindowTitle("Fidelity");
     setWindowIcon(QIcon(":/Logo4.png"));
     setMinimumSize(800, 600);
@@ -83,5 +84,11 @@ void MainWindow::onPurchaseDeleted(int userId) {
     int selectedUserId = userDetailsTab->getSelectedUserId();
     if (selectedUserId != -1 && selectedUserId == userId) {
         userDetailsTab->refreshCurrentPurchases();
+    }
+}
+
+void MainWindow::onTabChanged(int index) {
+    if (index == 2) { // Index of "Associer Achat" tab
+        addPurchaseTab->resetCombos();
     }
 }
