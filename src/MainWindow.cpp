@@ -15,11 +15,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     addPurchaseTab = new AddPurchase;
     userDetailsTab = new UserDetails;
     editDataTab = new EditData;
-    tabWidget->addTab(userRegistrationTab, "Nouveau Client");
+    tabWidget->addTab(addPurchaseTab, "Associer un achat");
+    tabWidget->addTab(userDetailsTab, "Résumé des achats");
+    tabWidget->addTab(userRegistrationTab, "Nouveau client");
     tabWidget->addTab(productRegistrationTab, "Nouvel article");
-    tabWidget->addTab(addPurchaseTab, "Associer Achat");
-    tabWidget->addTab(userDetailsTab, "Résumé Achats");
-    tabWidget->addTab(editDataTab, "Modifier Données");
+    tabWidget->addTab(editDataTab, "Modifier des données");
     setCentralWidget(tabWidget);
     connect(addPurchaseTab, &AddPurchase::purchaseAdded, this, &MainWindow::onPurchaseAdded);
     connect(userRegistrationTab, &UserRegistration::userAdded, this, &MainWindow::onUserAdded);
