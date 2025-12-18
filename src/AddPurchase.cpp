@@ -8,15 +8,44 @@
 
 AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
     QVBoxLayout *layout = new QVBoxLayout;
-    layout->addWidget(new QLabel("Client :"));
+    layout->setContentsMargins(20, 20, 20, 20);
+    layout->setSpacing(15);
+
+    QLabel *titleLabel = new QLabel("Associer un achat à un client");
+    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #333;");
+    layout->addWidget(titleLabel);
+
+    layout->addSpacing(10);
+
+    QLabel *userLabel = new QLabel("Sélectionner le client :");
+    userLabel->setStyleSheet("font-weight: bold;");
+    layout->addWidget(userLabel);
+
     userCombo = new QComboBox;
+    userCombo->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
     layout->addWidget(userCombo);
-    layout->addWidget(new QLabel("Produit :"));
+
+    QLabel *productLabel = new QLabel("Sélectionner l'article :");
+    productLabel->setStyleSheet("font-weight: bold;");
+    layout->addWidget(productLabel);
+
     productCombo = new QComboBox;
+    productCombo->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
     layout->addWidget(productCombo);
-    addButton = new QPushButton("Associer");
+
+    layout->addSpacing(20);
+
+    addButton = new QPushButton("Associer l'achat");
+    addButton->setStyleSheet(
+        "QPushButton { background-color: #FF9800; color: white; padding: 10px 20px; border: none; border-radius: 5px; font-size: 14px; }"
+        "QPushButton:hover { background-color: #F57C00; }"
+        "QPushButton:pressed { background-color: #EF6C00; }"
+    );
     connect(addButton, &QPushButton::clicked, this, &AddPurchase::addPurchase);
     layout->addWidget(addButton);
+
+    layout->addStretch();
+
     setLayout(layout);
     loadUsers();
     loadProducts();
@@ -46,7 +75,7 @@ void AddPurchase::loadProducts() {
 
 void AddPurchase::addPurchase() {
     if (userCombo->currentIndex() == -1 || productCombo->currentIndex() == -1) {
-        QMessageBox::warning(this, "Error", "Please select user and product");
+        QMessageBox::warning(this, "Erreur", "Veuillez sélectionner un client et un article");
         return;
     }
 
@@ -60,8 +89,8 @@ void AddPurchase::addPurchase() {
     query.addBindValue(productId);
     query.addBindValue(date);
     if (query.exec()) {
-        QMessageBox::information(this, "Success", "Purchase added");
+        QMessageBox::information(this, "Succès", "Achat associé avec succès");
     } else {
-        QMessageBox::warning(this, "Error", "Failed to add purchase");
+        QMessageBox::warning(this, "Erreur", "Échec de l'association de l'achat");
     }
 }

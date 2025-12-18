@@ -3,6 +3,8 @@
 #include "ProductRegistration.h"
 #include "AddPurchase.h"
 #include "UserDetails.h"
+#include <QApplication>
+#include <QScreen>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget = new QTabWidget;
@@ -12,4 +14,21 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget->addTab(new UserDetails, "Résumé Achats");
     setCentralWidget(tabWidget);
     setWindowTitle("Fidelity");
+    setMinimumSize(800, 600);
+    resize(900, 700);
+
+    // Center the window
+    QRect screenGeometry = QApplication::primaryScreen()->geometry();
+    int x = (screenGeometry.width() - width()) / 2;
+    int y = (screenGeometry.height() - height()) / 2;
+    move(x, y);
+
+    // Apply styling
+    setStyleSheet(
+        "QMainWindow { background-color: #f5f5f5; }"
+        "QTabWidget::pane { border: 1px solid #cccccc; background-color: white; }"
+        "QTabBar::tab { background-color: #e0e0e0; padding: 10px 20px; margin-right: 2px; border-radius: 5px 5px 0 0; }"
+        "QTabBar::tab:selected { background-color: white; font-weight: bold; }"
+        "QTabBar::tab:hover { background-color: #f0f0f0; }"
+    );
 }

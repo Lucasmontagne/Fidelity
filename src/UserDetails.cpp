@@ -8,25 +8,64 @@
 
 UserDetails::UserDetails(QWidget *parent) : QWidget(parent) {
     QHBoxLayout *mainLayout = new QHBoxLayout;
+    mainLayout->setContentsMargins(20, 20, 20, 20);
+    mainLayout->setSpacing(20);
 
     // Left side: User list
     QVBoxLayout *leftLayout = new QVBoxLayout;
-    leftLayout->addWidget(new QLabel("Sélectionner un client :"));
+    leftLayout->setSpacing(10);
+
+    QLabel *userTitleLabel = new QLabel("Clients enregistrés");
+    userTitleLabel->setStyleSheet("font-size: 16px; font-weight: bold; color: #333;");
+    leftLayout->addWidget(userTitleLabel);
+
+    QLabel *selectLabel = new QLabel("Sélectionner un client :");
+    selectLabel->setStyleSheet("font-weight: bold;");
+    leftLayout->addWidget(selectLabel);
+
     userList = new QListWidget;
+    userList->setStyleSheet(
+        "QListWidget { border: 1px solid #ccc; border-radius: 4px; background-color: white; }"
+        "QListWidget::item { padding: 8px; border-bottom: 1px solid #eee; }"
+        "QListWidget::item:selected { background-color: #e3f2fd; color: #1976D2; }"
+        "QListWidget::item:hover { background-color: #f5f5f5; }"
+    );
+    userList->setMinimumWidth(250);
     leftLayout->addWidget(userList);
+
     mainLayout->addLayout(leftLayout);
 
     // Right side: Purchase details
     QVBoxLayout *rightLayout = new QVBoxLayout;
-    rightLayout->addWidget(new QLabel("Achats :"));
+    rightLayout->setSpacing(10);
+
+    QLabel *purchaseTitleLabel = new QLabel("Historique des achats");
+    purchaseTitleLabel->setStyleSheet("font-size: 16px; font-weight: bold; color: #333;");
+    rightLayout->addWidget(purchaseTitleLabel);
+
+    QLabel *purchasesLabel = new QLabel("Achats du client sélectionné :");
+    purchasesLabel->setStyleSheet("font-weight: bold;");
+    rightLayout->addWidget(purchasesLabel);
+
     purchaseTable = new QTableWidget;
     purchaseTable->setColumnCount(4);
-    purchaseTable->setHorizontalHeaderLabels({"Produit", "Prix", "Date", "ID"});
+    purchaseTable->setHorizontalHeaderLabels({"Produit", "Prix (€)", "Date", "ID Achat"});
     purchaseTable->horizontalHeader()->setStretchLastSection(true);
+    purchaseTable->setStyleSheet(
+        "QTableWidget { border: 1px solid #ccc; border-radius: 4px; background-color: white; gridline-color: #ddd; }"
+        "QHeaderView::section { background-color: #f5f5f5; padding: 8px; border: 1px solid #ccc; font-weight: bold; }"
+        "QTableWidget::item { padding: 8px; border-bottom: 1px solid #eee; }"
+        "QTableWidget::item:selected { background-color: #e3f2fd; }"
+    );
+    purchaseTable->setAlternatingRowColors(true);
+    purchaseTable->setSelectionBehavior(QAbstractItemView::SelectRows);
     rightLayout->addWidget(purchaseTable);
 
-    totalLabel = new QLabel("Total: €0.00");
+    totalLabel = new QLabel("Total dépensé : €0.00");
+    totalLabel->setStyleSheet("font-size: 14px; font-weight: bold; color: #4CAF50; margin-top: 10px;");
     rightLayout->addWidget(totalLabel);
+
+    rightLayout->addStretch();
 
     mainLayout->addLayout(rightLayout);
 
@@ -87,5 +126,5 @@ void UserDetails::loadPurchases(int userId) {
         row++;
     }
 
-    totalLabel->setText(QString("Total : €%1").arg(total, 0, 'f', 2));
+    totalLabel->setText(QString("Total dépensé : €%1").arg(total, 0, 'f', 2));
 }
