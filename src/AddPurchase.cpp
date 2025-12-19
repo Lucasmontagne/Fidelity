@@ -5,6 +5,9 @@
 #include <QSqlQuery>
 #include <QMessageBox>
 #include <QDateTime>
+#include <QGroupBox>
+#include <QFormLayout>
+#include <QOverload>
 
 AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
     QVBoxLayout *layout = new QVBoxLayout;
@@ -41,7 +44,6 @@ AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
         "QPushButton:hover { background-color: #F57C00; }"
         "QPushButton:pressed { background-color: #EF6C00; }"
     );
-    connect(addButton, &QPushButton::clicked, this, &AddPurchase::addPurchase);
     layout->addWidget(addButton);
 
     layout->addStretch();
@@ -49,6 +51,42 @@ AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
     setLayout(layout);
     loadUsers();
     loadProducts();
+
+    // Bouquet composition UI
+    bouquetGroup = new QGroupBox("Composer le bouquet");
+    bouquetForm = new QFormLayout;
+    roseSpin = new QSpinBox;
+    roseSpin->setRange(0, 100);
+    bouquetForm->addRow("Roses:", roseSpin);
+
+    tulipSpin = new QSpinBox;
+    tulipSpin->setRange(0, 100);
+    bouquetForm->addRow("Tulipes:", tulipSpin);
+
+    lilySpin = new QSpinBox;
+    lilySpin->setRange(0, 100);
+    bouquetForm->addRow("Lys:", lilySpin);
+
+    daisySpin = new QSpinBox;
+    daisySpin->setRange(0, 100);
+    bouquetForm->addRow("Marguerites:", daisySpin);
+
+    orchidSpin = new QSpinBox;
+    orchidSpin->setRange(0, 100);
+    bouquetForm->addRow("Orchidées:", orchidSpin);
+
+    bouquetGroup->setLayout(bouquetForm);
+    layout->addWidget(bouquetGroup);
+    bouquetGroup->setVisible(false);
+
+    connect(roseSpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+    connect(tulipSpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+    connect(lilySpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+    connect(daisySpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+    connect(orchidSpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+
+    connect(addButton, &QPushButton::clicked, this, &AddPurchase::addPurchase);
+    connect(productCombo, qOverload<const QString &>(&QComboBox::currentTextChanged), this, &AddPurchase::onProductChanged);
 }
 
 void AddPurchase::loadUsers() {
@@ -73,6 +111,8 @@ void AddPurchase::loadProducts() {
         double price = query.value(2).toDouble();
         productCombo->addItem(name + " (" + QString::number(price) + "€)", id);
     }
+    // Add default Handmade Bouquet
+    productCombo->addItem("Handmade Bouquet (0€)", -1);
 }
 
 void AddPurchase::addPurchase() {
@@ -101,4 +141,26 @@ void AddPurchase::addPurchase() {
 void AddPurchase::resetCombos() {
     userCombo->setCurrentIndex(-1);
     productCombo->setCurrentIndex(-1);
+}
+
+void AddPurchase::onProductChanged() {
+    QString productName = productCombo->currentText();
+    if (productName.startsWith("Handmade Bouquet")) {
+        bouquetGroup->setVisible(true);
+        updateBouquetPrice();
+    } else {
+        bouquetGroup->setVisible(false);
+    }
+}
+
+void AddPurchase::updateBouquetPrice() {
+    double total = roseSpin->value() * 2.0 +
+                   tulipSpin->value() * 1.5 +
+                   lilySpin->value() * 3.0 +
+                   daisySpin->value() * 1.0 +
+                   orchidSpin->value() * 4.0;
+    int bouquetIndex = productCombo->findText("Handmade Bouquet", Qt::MatchStartsWith);
+    if (bouquetIndex != -1) {
+        productCombo->setItemText(bouquetIndex, QString("Handmade Bouquet (%1€)").arg(total));
+    }
 }

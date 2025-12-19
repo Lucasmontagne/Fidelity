@@ -4,6 +4,9 @@
 #include <QWidget>
 #include <QComboBox>
 #include <QPushButton>
+#include <QGroupBox>
+#include <QFormLayout>
+#include <QSpinBox>
 
 class AddPurchase : public QWidget {
     Q_OBJECT
@@ -21,11 +24,20 @@ public slots:
 
 private slots:
     void addPurchase();
+    void onProductChanged();
+    void updateBouquetPrice();
 
 private:
     QComboBox *userCombo;
     QComboBox *productCombo;
     QPushButton *addButton;
+    QGroupBox *bouquetGroup;
+    QFormLayout *bouquetForm;
+    QSpinBox *roseSpin;
+    QSpinBox *tulipSpin;
+    QSpinBox *lilySpin;
+    QSpinBox *daisySpin;
+    QSpinBox *orchidSpin;
 };
 
 #endif
