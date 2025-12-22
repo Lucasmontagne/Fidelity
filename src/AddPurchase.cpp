@@ -111,8 +111,6 @@ void AddPurchase::loadProducts() {
         double price = query.value(2).toDouble();
         productCombo->addItem(name + " (" + QString::number(price) + "€)", id);
     }
-    // Add default Handmade Bouquet
-    productCombo->addItem("Handmade Bouquet (0€)", -1);
 }
 
 void AddPurchase::addPurchase() {
@@ -126,11 +124,80 @@ void AddPurchase::addPurchase() {
     QString date = QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss");
 
     QSqlQuery query(Database::qdb());
+    
+    // Check if this is a bouquet purchase
+    QString productName = productCombo->currentText();
+    bool isBouquet = productName.startsWith("Handmade Bouquet");
+    
+    if (isBouquet) {
+        // Calculate total price
+        double total = roseSpin->value() * 2.0 +
+                       tulipSpin->value() * 1.5 +
+                       lilySpin->value() * 3.0 +
+                       daisySpin->value() * 1.0 +
+                       orchidSpin->value() * 4.0;
+        
+        // Update the bouquet product price in database
+        query.prepare("UPDATE products SET price = ? WHERE id = ?");
+        query.addBindValue(total);
+        query.addBindValue(productId);
+        if (!query.exec()) {
+            QMessageBox::warning(this, "Erreur", "Échec de la mise à jour du prix du bouquet");
+            return;
+        }
+    }
+
     query.prepare("INSERT INTO purchases (user_id, product_id, date) VALUES (?, ?, ?)");
     query.addBindValue(userId);
     query.addBindValue(productId);
     query.addBindValue(date);
     if (query.exec()) {
+        int purchaseId = query.lastInsertId().toInt();
+        
+        if (isBouquet) {
+            // Insert bouquet compositions
+            if (roseSpin->value() > 0) {
+                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
+                query.addBindValue(purchaseId);
+                query.addBindValue("Roses");
+                query.addBindValue(roseSpin->value());
+                query.addBindValue(2.0);
+                query.exec();
+            }
+            if (tulipSpin->value() > 0) {
+                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
+                query.addBindValue(purchaseId);
+                query.addBindValue("Tulipes");
+                query.addBindValue(tulipSpin->value());
+                query.addBindValue(1.5);
+                query.exec();
+            }
+            if (lilySpin->value() > 0) {
+                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
+                query.addBindValue(purchaseId);
+                query.addBindValue("Lys");
+                query.addBindValue(lilySpin->value());
+                query.addBindValue(3.0);
+                query.exec();
+            }
+            if (daisySpin->value() > 0) {
+                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
+                query.addBindValue(purchaseId);
+                query.addBindValue("Marguerites");
+                query.addBindValue(daisySpin->value());
+                query.addBindValue(1.0);
+                query.exec();
+            }
+            if (orchidSpin->value() > 0) {
+                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
+                query.addBindValue(purchaseId);
+                query.addBindValue("Orchidées");
+                query.addBindValue(orchidSpin->value());
+                query.addBindValue(4.0);
+                query.exec();
+            }
+        }
+        
         QMessageBox::information(this, "Succès", "Achat associé avec succès");
         emit purchaseAdded(userId);
     } else {
@@ -141,6 +208,11 @@ void AddPurchase::addPurchase() {
 void AddPurchase::resetCombos() {
     userCombo->setCurrentIndex(-1);
     productCombo->setCurrentIndex(-1);
+    roseSpin->setValue(0);
+    tulipSpin->setValue(0);
+    lilySpin->setValue(0);
+    daisySpin->setValue(0);
+    orchidSpin->setValue(0);
 }
 
 void AddPurchase::onProductChanged() {
