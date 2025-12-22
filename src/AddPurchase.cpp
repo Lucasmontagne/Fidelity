@@ -66,15 +66,58 @@ AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
     
     for (const Flower& flower : flowers) {
         QLabel* nameLabel = new QLabel(flower.name + " (" + QString::number(flower.price) + "€)");
-        QSpinBox* spinBox = new QSpinBox;
-        spinBox->setRange(0, 100);
+        
+        // Create quantity selector widget
+        QWidget* quantityWidget = new QWidget;
+        QHBoxLayout* quantityLayout = new QHBoxLayout(quantityWidget);
+        quantityLayout->setContentsMargins(0, 0, 0, 0);
+        quantityLayout->setSpacing(5);
+        
+        QPushButton* minusBtn = new QPushButton("-");
+        minusBtn->setFixedSize(30, 30);
+        minusBtn->setStyleSheet("QPushButton { background-color: #f44336; color: white; border: none; border-radius: 15px; font-weight: bold; }"
+                                "QPushButton:hover { background-color: #da190b; }"
+                                "QPushButton:pressed { background-color: #b71c1c; }");
+        
+        QLabel* quantityLabel = new QLabel("0");
+        quantityLabel->setFixedWidth(30);
+        quantityLabel->setAlignment(Qt::AlignCenter);
+        quantityLabel->setStyleSheet("font-weight: bold; color: #333;");
+        
+        QPushButton* plusBtn = new QPushButton("+");
+        plusBtn->setFixedSize(30, 30);
+        plusBtn->setStyleSheet("QPushButton { background-color: #4CAF50; color: white; border: none; border-radius: 15px; font-weight: bold; }"
+                               "QPushButton:hover { background-color: #45a049; }"
+                               "QPushButton:pressed { background-color: #2e7d32; }");
+        
+        quantityLayout->addWidget(minusBtn);
+        quantityLayout->addWidget(quantityLabel);
+        quantityLayout->addWidget(plusBtn);
         
         bouquetGrid->addWidget(nameLabel, row, col * 2);
-        bouquetGrid->addWidget(spinBox, row, col * 2 + 1);
+        bouquetGrid->addWidget(quantityWidget, row, col * 2 + 1);
         
-        flowerSpins.append(spinBox);
+        flowerQuantities.append(0);
+        quantityLabels.append(quantityLabel);
+        minusButtons.append(minusBtn);
+        plusButtons.append(plusBtn);
         
-        connect(spinBox, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+        // Connect buttons
+        connect(minusBtn, &QPushButton::clicked, this, [this, idx = flowerQuantities.size() - 1]() {
+            if (flowerQuantities[idx] > 0) {
+                flowerQuantities[idx]--;
+                quantityLabels[idx]->setText(QString::number(flowerQuantities[idx]));
+                updateBouquetPrice();
+            }
+        });
+        
+        connect(plusBtn, &QPushButton::clicked, this, [this, idx = flowerQuantities.size() - 1]() {
+            if (flowerQuantities[idx] < 100) {
+                flowerQuantities[idx]++;
+                quantityLabels[idx]->setText(QString::number(flowerQuantities[idx]));
+                updateBouquetPrice();
+            }
+        });
         
         col++;
         if (col >= maxCols) {
@@ -117,11 +160,22 @@ void AddPurchase::loadProducts() {
 
 void AddPurchase::loadFlowers() {
     // Clear existing flower widgets
-    for (QSpinBox* spin : flowerSpins) {
-        bouquetGrid->removeWidget(spin);
-        delete spin;
+    for (QLabel* label : quantityLabels) {
+        bouquetGrid->removeWidget(label);
+        delete label;
     }
-    flowerSpins.clear();
+    for (QPushButton* btn : minusButtons) {
+        bouquetGrid->removeWidget(btn);
+        delete btn;
+    }
+    for (QPushButton* btn : plusButtons) {
+        bouquetGrid->removeWidget(btn);
+        delete btn;
+    }
+    flowerQuantities.clear();
+    quantityLabels.clear();
+    minusButtons.clear();
+    plusButtons.clear();
     
     // Clear all labels from the grid
     QLayoutItem* item;
@@ -138,15 +192,58 @@ void AddPurchase::loadFlowers() {
     
     for (const Flower& flower : flowers) {
         QLabel* nameLabel = new QLabel(flower.name + " (" + QString::number(flower.price) + "€)");
-        QSpinBox* spinBox = new QSpinBox;
-        spinBox->setRange(0, 100);
+        
+        // Create quantity selector widget
+        QWidget* quantityWidget = new QWidget;
+        QHBoxLayout* quantityLayout = new QHBoxLayout(quantityWidget);
+        quantityLayout->setContentsMargins(0, 0, 0, 0);
+        quantityLayout->setSpacing(5);
+        
+        QPushButton* minusBtn = new QPushButton("-");
+        minusBtn->setFixedSize(30, 30);
+        minusBtn->setStyleSheet("QPushButton { background-color: #f44336; color: white; border: none; border-radius: 15px; font-weight: bold; }"
+                                "QPushButton:hover { background-color: #da190b; }"
+                                "QPushButton:pressed { background-color: #b71c1c; }");
+        
+        QLabel* quantityLabel = new QLabel("0");
+        quantityLabel->setFixedWidth(30);
+        quantityLabel->setAlignment(Qt::AlignCenter);
+        quantityLabel->setStyleSheet("font-weight: bold; color: #333;");
+        
+        QPushButton* plusBtn = new QPushButton("+");
+        plusBtn->setFixedSize(30, 30);
+        plusBtn->setStyleSheet("QPushButton { background-color: #4CAF50; color: white; border: none; border-radius: 15px; font-weight: bold; }"
+                               "QPushButton:hover { background-color: #45a049; }"
+                               "QPushButton:pressed { background-color: #2e7d32; }");
+        
+        quantityLayout->addWidget(minusBtn);
+        quantityLayout->addWidget(quantityLabel);
+        quantityLayout->addWidget(plusBtn);
         
         bouquetGrid->addWidget(nameLabel, row, col * 2);
-        bouquetGrid->addWidget(spinBox, row, col * 2 + 1);
+        bouquetGrid->addWidget(quantityWidget, row, col * 2 + 1);
         
-        flowerSpins.append(spinBox);
+        flowerQuantities.append(0);
+        quantityLabels.append(quantityLabel);
+        minusButtons.append(minusBtn);
+        plusButtons.append(plusBtn);
         
-        connect(spinBox, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+        // Connect buttons
+        connect(minusBtn, &QPushButton::clicked, this, [this, idx = flowerQuantities.size() - 1]() {
+            if (flowerQuantities[idx] > 0) {
+                flowerQuantities[idx]--;
+                quantityLabels[idx]->setText(QString::number(flowerQuantities[idx]));
+                updateBouquetPrice();
+            }
+        });
+        
+        connect(plusBtn, &QPushButton::clicked, this, [this, idx = flowerQuantities.size() - 1]() {
+            if (flowerQuantities[idx] < 100) {
+                flowerQuantities[idx]++;
+                quantityLabels[idx]->setText(QString::number(flowerQuantities[idx]));
+                updateBouquetPrice();
+            }
+        });
         
         col++;
         if (col >= maxCols) {
@@ -178,8 +275,8 @@ void AddPurchase::addPurchase() {
         // Calculate total price (not stored in products table anymore)
         QVector<Flower> flowers = Flowers::getFlowers();
         double total = 0.0;
-        for (int i = 0; i < flowers.size() && i < flowerSpins.size(); ++i) {
-            total += flowerSpins[i]->value() * flowers[i].price;
+        for (int i = 0; i < flowers.size() && i < flowerQuantities.size(); ++i) {
+            total += flowerQuantities[i] * flowers[i].price;
         }
     }
 
@@ -193,12 +290,12 @@ void AddPurchase::addPurchase() {
         if (isBouquet) {
             // Insert bouquet compositions
             QVector<Flower> flowers = Flowers::getFlowers();
-            for (int i = 0; i < flowers.size() && i < flowerSpins.size(); ++i) {
-                if (flowerSpins[i]->value() > 0) {
+            for (int i = 0; i < flowers.size() && i < flowerQuantities.size(); ++i) {
+                if (flowerQuantities[i] > 0) {
                     query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
                     query.addBindValue(purchaseId);
                     query.addBindValue(flowers[i].name);
-                    query.addBindValue(flowerSpins[i]->value());
+                    query.addBindValue(flowerQuantities[i]);
                     query.addBindValue(flowers[i].price);
                     query.exec();
                 }
@@ -215,9 +312,11 @@ void AddPurchase::addPurchase() {
 void AddPurchase::resetCombos() {
     userCombo->setCurrentIndex(-1);
     productCombo->setCurrentIndex(-1);
-    for (QSpinBox* spin : flowerSpins) {
-        spin->setValue(0);
+    for (int i = 0; i < flowerQuantities.size(); ++i) {
+        flowerQuantities[i] = 0;
+        quantityLabels[i]->setText("0");
     }
+    updateBouquetPrice();
 }
 
 void AddPurchase::onProductChanged() {
@@ -234,8 +333,8 @@ void AddPurchase::updateBouquetPrice() {
     QVector<Flower> flowers = Flowers::getFlowers();
     double total = 0.0;
     
-    for (int i = 0; i < flowers.size() && i < flowerSpins.size(); ++i) {
-        total += flowerSpins[i]->value() * flowers[i].price;
+    for (int i = 0; i < flowers.size() && i < flowerQuantities.size(); ++i) {
+        total += flowerQuantities[i] * flowers[i].price;
     }
     
     int bouquetIndex = productCombo->findText("Bouquet", Qt::MatchStartsWith);

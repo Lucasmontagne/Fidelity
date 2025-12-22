@@ -7,6 +7,8 @@
 #include <QGroupBox>
 #include <QFormLayout>
 #include <QSpinBox>
+#include <QLabel>
+#include <QGridLayout>
 
 class AddPurchase : public QWidget {
     Q_OBJECT
@@ -34,7 +36,10 @@ private:
     QPushButton *addButton;
     QGroupBox *bouquetGroup;
     QGridLayout *bouquetGrid;
-    QVector<QSpinBox*> flowerSpins;
+    QVector<int> flowerQuantities;
+    QVector<QLabel*> quantityLabels;
+    QVector<QPushButton*> minusButtons;
+    QVector<QPushButton*> plusButtons;
 };
 
 #endif

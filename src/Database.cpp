@@ -42,11 +42,18 @@ bool Database::connect() {
 
     // Insert default flowers if they don't exist
     QVector<QPair<QString, double>> defaultFlowers = {
-        {"Roses", 2.0},
-        {"Tulipes", 1.5},
-        {"Lys", 3.0},
+        {"Alstroemères", 2.5},
+        {"Chrisanthèmes", 2},
+        {"Freesias", 2.9},
+        {"Gerberas", 3.5},
+        {"Gypsophile", 2.5},
+        {"Lys", 4.9},
         {"Marguerites", 1.0},
-        {"Orchidées", 4.0}
+        {"Orchidées", 4.0},
+        {"Pivoines", 4.9},
+        {"Roses", 3.5},
+        {"Tulipes", 2.9},
+        {"Œillets", 2.5},
     };
     
     for (const auto& flower : defaultFlowers) {
