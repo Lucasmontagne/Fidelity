@@ -64,7 +64,6 @@ private:
     QLineEdit *editDateEdit;
     QDateEdit *startDateEdit;
     QDateEdit *endDateEdit;
-    QPushButton *filterPurchasesButton;
     QPushButton *exportPurchaseButton;
     QPushButton *savePurchaseButton;
     QPushButton *deletePurchaseButton;

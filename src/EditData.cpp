@@ -68,22 +68,16 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     QHBoxLayout *dateRangeLayout = new QHBoxLayout;
     dateRangeLayout->addWidget(new QLabel("Du :"));
     startDateEdit = new QDateEdit;
-    startDateEdit->setDate(QDate::currentDate().addDays(-30)); // Default to last 30 days
+    startDateEdit->setDate(QDate::currentDate());
     startDateEdit->setCalendarPopup(true);
-    startDateEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
+    startDateEdit->setFixedWidth(120);
     dateRangeLayout->addWidget(startDateEdit);
     dateRangeLayout->addWidget(new QLabel("Au :"));
     endDateEdit = new QDateEdit;
     endDateEdit->setDate(QDate::currentDate());
     endDateEdit->setCalendarPopup(true);
-    endDateEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
+    endDateEdit->setFixedWidth(120);
     dateRangeLayout->addWidget(endDateEdit);
-    filterPurchasesButton = new QPushButton("Filtrer");
-    filterPurchasesButton->setStyleSheet(
-        "QPushButton { background-color: #2196F3; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
-        "QPushButton:hover { background-color: #1976D2; }"
-    );
-    dateRangeLayout->addWidget(filterPurchasesButton);
     dateRangeLayout->addStretch();
     purchaseLayout->addLayout(dateRangeLayout);
 
@@ -222,7 +216,8 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     connect(exportPurchaseButton, &QPushButton::clicked, this, &EditData::exportPurchase);
     connect(savePurchaseButton, &QPushButton::clicked, this, &EditData::savePurchase);
     connect(deletePurchaseButton, &QPushButton::clicked, this, &EditData::deletePurchase);
-    connect(filterPurchasesButton, &QPushButton::clicked, this, &EditData::filterPurchases);
+    connect(startDateEdit, &QDateEdit::dateChanged, this, &EditData::filterPurchases);
+    connect(endDateEdit, &QDateEdit::dateChanged, this, &EditData::filterPurchases);
 }
 
 void EditData::loadUsers() {
