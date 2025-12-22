@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_PREFIX_PATH "C:/Qt/6.5.0/msvc2019_64")
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Sql Core Gui)
+find_package(Qt6 OPTIONAL_COMPONENTS PrintSupport)
 
 set(CMAKE_AUTOMOC OFF)
 set(CMAKE_AUTORCC ON)
@@ -43,3 +44,7 @@ add_executable(FidelityApp
 
 target_include_directories(FidelityApp PRIVATE include)
 target_link_libraries(FidelityApp Qt6::Widgets Qt6::Sql)
+if(Qt6PrintSupport_FOUND)
+    target_link_libraries(FidelityApp Qt6::PrintSupport)
+    target_compile_definitions(FidelityApp PRIVATE HAS_PRINT_SUPPORT)
+endif()

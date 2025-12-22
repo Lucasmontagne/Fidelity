@@ -31,6 +31,7 @@ private slots:
     void onPurchaseSelected();
     void saveUser();
     void saveProduct();
+    void exportPurchase();
     void savePurchase();
     void deleteUser();
     void deleteProduct();
@@ -58,6 +59,7 @@ private:
     QComboBox *editUserCombo;
     QComboBox *editProductCombo;
     QLineEdit *editDateEdit;
+    QPushButton *exportPurchaseButton;
     QPushButton *savePurchaseButton;
     QPushButton *deletePurchaseButton;
 };

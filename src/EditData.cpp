@@ -7,6 +7,15 @@
 #include <QMessageBox>
 #include <QHeaderView>
 #include <QDateTime>
+#include <QFile>
+#include <QTextStream>
+#include <QFileDialog>
+#ifdef HAS_PRINT_SUPPORT
+#include <QPrinter>
+#include <QPainter>
+#include <QTextDocument>
+#endif
+
 
 EditData::EditData(QWidget *parent) : QWidget(parent) {
     QVBoxLayout *mainLayout = new QVBoxLayout;
@@ -86,6 +95,11 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     purchaseEditLayout->addWidget(editDateEdit);
 
     QHBoxLayout *purchaseButtonLayout = new QHBoxLayout;
+    exportPurchaseButton = new QPushButton("Exporter");
+    exportPurchaseButton->setStyleSheet(
+        "QPushButton { background-color: #1fc960; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
+        "QPushButton:hover { background-color: #168b55; }"
+    );
     savePurchaseButton = new QPushButton("Sauvegarder");
     savePurchaseButton->setStyleSheet(
         "QPushButton { background-color: #FF9800; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
@@ -96,6 +110,7 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
         "QPushButton { background-color: #f44336; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
         "QPushButton:hover { background-color: #da190b; }"
     );
+    purchaseButtonLayout->addWidget(exportPurchaseButton);
     purchaseButtonLayout->addWidget(savePurchaseButton);
     purchaseButtonLayout->addWidget(deletePurchaseButton);
     purchaseLayout->addLayout(purchaseEditLayout);
@@ -181,6 +196,7 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     connect(deleteUserButton, &QPushButton::clicked, this, &EditData::deleteUser);
     connect(saveProductButton, &QPushButton::clicked, this, &EditData::saveProduct);
     connect(deleteProductButton, &QPushButton::clicked, this, &EditData::deleteProduct);
+    connect(exportPurchaseButton, &QPushButton::clicked, this, &EditData::exportPurchase);
     connect(savePurchaseButton, &QPushButton::clicked, this, &EditData::savePurchase);
     connect(deletePurchaseButton, &QPushButton::clicked, this, &EditData::deletePurchase);
 }
@@ -356,6 +372,86 @@ void EditData::deleteUser() {
         emit userDeleted();
     } else {
         QMessageBox::warning(this, "Erreur", "Échec de la suppression du client");
+    }
+}
+
+void EditData::exportPurchase() {
+    // Select folder for export
+    QString folderPath = QFileDialog::getExistingDirectory(this, "Sélectionner le dossier d'export");
+    if (folderPath.isEmpty()) {
+        return;
+    }
+
+    QString today = QDateTime::currentDateTime().toString("yyyy-MM-dd");
+
+    // Get purchases for today
+    QSqlQuery query(Database::qdb());
+    query.prepare("SELECT pur.id, u.name, p.name, pur.date FROM purchases pur "
+                  "JOIN users u ON pur.user_id = u.id "
+                  "JOIN products p ON pur.product_id = p.id "
+                  "WHERE substr(pur.date, 1, 10) = ? ORDER BY pur.date");
+    query.addBindValue(today);
+    query.exec();
+
+    if (!query.first()) {
+        QMessageBox::information(this, "Information", "Aucun achat trouvé pour aujourd'hui");
+        return;
+    }
+
+    query.previous(); // Go back to before first
+
+    // Prepare data
+    QString csvData = "ID Achat;Client;Article;Date;Prix\n";
+    QString htmlData = "<h1>Achats du " + today + "</h1><table border='1'><tr><th>ID Achat</th><th>Client</th><th>Article</th><th>Date</th><th>Prix</th></tr>";
+
+    QLocale locale = QLocale::system();
+
+    double total = 0.0;
+    while (query.next()) {
+        int purchaseId = query.value(0).toInt();
+        QString userName = query.value(1).toString();
+        QString productName = query.value(2).toString();
+        QString date = query.value(3).toString();
+
+        double price = 0.0;
+        if (productName == "Bouquet") {
+            QSqlQuery compQuery(Database::qdb());
+            compQuery.prepare("SELECT quantity, unit_price FROM bouquet_compositions WHERE purchase_id = ?");
+            compQuery.addBindValue(purchaseId);
+            compQuery.exec();
+            while (compQuery.next()) {
+                int quantity = compQuery.value(0).toInt();
+                double unitPrice = compQuery.value(1).toDouble();
+                price += quantity * unitPrice;
+            }
+        } else {
+            // For regular products, get price from products table
+            QSqlQuery priceQuery(Database::qdb());
+            priceQuery.prepare("SELECT price FROM products WHERE name = ?");
+            priceQuery.addBindValue(productName);
+            priceQuery.exec();
+            if (priceQuery.next()) {
+                price = priceQuery.value(0).toDouble();
+            }
+        }
+
+        csvData += QString("%1;%2;%3;%4;%5\n").arg(purchaseId).arg(userName).arg(productName).arg(date).arg(locale.toString(price, 'f', 2));
+        htmlData += QString("<tr><td>%1</td><td>%2</td><td>%3</td><td>%4</td><td>€%5</td></tr>").arg(purchaseId).arg(userName).arg(productName).arg(date).arg(price, 0, 'f', 2);
+        total += price;
+    }
+
+    htmlData += QString("<tr><td colspan='4'><b>Total</b></td><td><b>€%1</b></td></tr></table>").arg(total, 0, 'f', 2);
+
+    // Export CSV
+    QString csvFileName = folderPath + "/achats_" + today + ".csv";
+    QFile csvFile(csvFileName);
+    if (csvFile.open(QIODevice::WriteOnly | QIODevice::Text)) {
+        QTextStream out(&csvFile);
+        out << csvData;
+        csvFile.close();
+        QMessageBox::information(this, "Succès", QString("Export CSV terminé\nFichier: %1").arg(csvFileName));
+    } else {
+        QMessageBox::warning(this, "Erreur", "Échec de l'exportation CSV");
     }
 }
 
