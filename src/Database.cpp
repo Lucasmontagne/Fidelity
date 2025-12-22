@@ -29,11 +29,33 @@ bool Database::connect() {
         qDebug() << "Create bouquet_compositions table failed:" << query.lastError().text();
         return false;
     }
+    if (!query.exec("CREATE TABLE IF NOT EXISTS flowers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, price REAL)")) {
+        qDebug() << "Create flowers table failed:" << query.lastError().text();
+        return false;
+    }
     
     // Insert default Handmade Bouquet product if it doesn't exist
     if (!query.exec("INSERT INTO products (name, price) SELECT 'Handmade Bouquet', 0.0 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name = 'Handmade Bouquet');")) {
         qDebug() << "Insert bouquet product failed:" << query.lastError().text();
         return false;
+    }
+
+    // Insert default flowers if they don't exist
+    QVector<QPair<QString, double>> defaultFlowers = {
+        {"Roses", 2.0},
+        {"Tulipes", 1.5},
+        {"Lys", 3.0},
+        {"Marguerites", 1.0},
+        {"Orchidées", 4.0}
+    };
+    
+    for (const auto& flower : defaultFlowers) {
+        query.prepare("INSERT OR IGNORE INTO flowers (name, price) VALUES (?, ?)");
+        query.addBindValue(flower.first);
+        query.addBindValue(flower.second);
+        if (!query.exec()) {
+            qDebug() << "Insert default flower failed:" << query.lastError().text();
+        }
     }
 
     return true;

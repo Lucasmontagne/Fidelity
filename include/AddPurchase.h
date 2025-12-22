@@ -20,6 +20,7 @@ signals:
 public slots:
     void loadUsers();
     void loadProducts();
+    void loadFlowers();
     void resetCombos();
 
 private slots:
@@ -32,12 +33,8 @@ private:
     QComboBox *productCombo;
     QPushButton *addButton;
     QGroupBox *bouquetGroup;
-    QFormLayout *bouquetForm;
-    QSpinBox *roseSpin;
-    QSpinBox *tulipSpin;
-    QSpinBox *lilySpin;
-    QSpinBox *daisySpin;
-    QSpinBox *orchidSpin;
+    QGridLayout *bouquetGrid;
+    QVector<QSpinBox*> flowerSpins;
 };
 
 #endif

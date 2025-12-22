@@ -20,18 +20,24 @@ add_executable(FidelityApp
     src/AddPurchase.cpp
     src/UserDetails.cpp
     src/EditData.cpp
+    src/Flowers.cpp
+    src/FlowersManagement.cpp
     src/moc_MainWindow.cpp
     src/moc_UserRegistration.cpp
     src/moc_ProductRegistration.cpp
     src/moc_AddPurchase.cpp
     src/moc_UserDetails.cpp
     src/moc_EditData.cpp
+    src/moc_Flowers.cpp
+    src/moc_FlowersManagement.cpp
     include/MainWindow.h
     include/UserRegistration.h
     include/ProductRegistration.h
     include/AddPurchase.h
     include/UserDetails.h
     include/EditData.h
+    include/Flowers.h
+    include/FlowersManagement.h
     resources/resources.qrc
 )
 

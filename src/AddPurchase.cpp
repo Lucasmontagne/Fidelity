@@ -1,5 +1,6 @@
 #include "AddPurchase.h"
 #include "Database.h"
+#include "Flowers.h"
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QSqlQuery>
@@ -7,6 +8,8 @@
 #include <QDateTime>
 #include <QGroupBox>
 #include <QFormLayout>
+#include <QGridLayout>
+#include <QSpinBox>
 #include <QOverload>
 
 AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
@@ -54,36 +57,35 @@ AddPurchase::AddPurchase(QWidget *parent) : QWidget(parent) {
 
     // Bouquet composition UI
     bouquetGroup = new QGroupBox("Composer le bouquet");
-    bouquetForm = new QFormLayout;
-    roseSpin = new QSpinBox;
-    roseSpin->setRange(0, 100);
-    bouquetForm->addRow("Roses:", roseSpin);
-
-    tulipSpin = new QSpinBox;
-    tulipSpin->setRange(0, 100);
-    bouquetForm->addRow("Tulipes:", tulipSpin);
-
-    lilySpin = new QSpinBox;
-    lilySpin->setRange(0, 100);
-    bouquetForm->addRow("Lys:", lilySpin);
-
-    daisySpin = new QSpinBox;
-    daisySpin->setRange(0, 100);
-    bouquetForm->addRow("Marguerites:", daisySpin);
-
-    orchidSpin = new QSpinBox;
-    orchidSpin->setRange(0, 100);
-    bouquetForm->addRow("Orchidées:", orchidSpin);
-
-    bouquetGroup->setLayout(bouquetForm);
+    bouquetGrid = new QGridLayout;
+    
+    QVector<Flower> flowers = Flowers::getFlowers();
+    int row = 0;
+    int col = 0;
+    const int maxCols = 2;
+    
+    for (const Flower& flower : flowers) {
+        QLabel* nameLabel = new QLabel(flower.name + " (" + QString::number(flower.price) + "€)");
+        QSpinBox* spinBox = new QSpinBox;
+        spinBox->setRange(0, 100);
+        
+        bouquetGrid->addWidget(nameLabel, row, col * 2);
+        bouquetGrid->addWidget(spinBox, row, col * 2 + 1);
+        
+        flowerSpins.append(spinBox);
+        
+        connect(spinBox, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+        
+        col++;
+        if (col >= maxCols) {
+            col = 0;
+            row++;
+        }
+    }
+    
+    bouquetGroup->setLayout(bouquetGrid);
     layout->addWidget(bouquetGroup);
     bouquetGroup->setVisible(false);
-
-    connect(roseSpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
-    connect(tulipSpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
-    connect(lilySpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
-    connect(daisySpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
-    connect(orchidSpin, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
 
     connect(addButton, &QPushButton::clicked, this, &AddPurchase::addPurchase);
     connect(productCombo, qOverload<const QString &>(&QComboBox::currentTextChanged), this, &AddPurchase::onProductChanged);
@@ -113,6 +115,49 @@ void AddPurchase::loadProducts() {
     }
 }
 
+void AddPurchase::loadFlowers() {
+    // Clear existing flower widgets
+    for (QSpinBox* spin : flowerSpins) {
+        bouquetGrid->removeWidget(spin);
+        delete spin;
+    }
+    flowerSpins.clear();
+    
+    // Clear all labels from the grid
+    QLayoutItem* item;
+    while ((item = bouquetGrid->takeAt(0)) != nullptr) {
+        delete item->widget();
+        delete item;
+    }
+    
+    // Recreate flower widgets
+    QVector<Flower> flowers = Flowers::getFlowers();
+    int row = 0;
+    int col = 0;
+    const int maxCols = 2;
+    
+    for (const Flower& flower : flowers) {
+        QLabel* nameLabel = new QLabel(flower.name + " (" + QString::number(flower.price) + "€)");
+        QSpinBox* spinBox = new QSpinBox;
+        spinBox->setRange(0, 100);
+        
+        bouquetGrid->addWidget(nameLabel, row, col * 2);
+        bouquetGrid->addWidget(spinBox, row, col * 2 + 1);
+        
+        flowerSpins.append(spinBox);
+        
+        connect(spinBox, qOverload<int>(&QSpinBox::valueChanged), this, &AddPurchase::updateBouquetPrice);
+        
+        col++;
+        if (col >= maxCols) {
+            col = 0;
+            row++;
+        }
+    }
+    
+    updateBouquetPrice();
+}
+
 void AddPurchase::addPurchase() {
     if (userCombo->currentIndex() == -1 || productCombo->currentIndex() == -1) {
         QMessageBox::warning(this, "Erreur", "Veuillez sélectionner un client et un article");
@@ -131,11 +176,11 @@ void AddPurchase::addPurchase() {
     
     if (isBouquet) {
         // Calculate total price
-        double total = roseSpin->value() * 2.0 +
-                       tulipSpin->value() * 1.5 +
-                       lilySpin->value() * 3.0 +
-                       daisySpin->value() * 1.0 +
-                       orchidSpin->value() * 4.0;
+        QVector<Flower> flowers = Flowers::getFlowers();
+        double total = 0.0;
+        for (int i = 0; i < flowers.size() && i < flowerSpins.size(); ++i) {
+            total += flowerSpins[i]->value() * flowers[i].price;
+        }
         
         // Update the bouquet product price in database
         query.prepare("UPDATE products SET price = ? WHERE id = ?");
@@ -156,45 +201,16 @@ void AddPurchase::addPurchase() {
         
         if (isBouquet) {
             // Insert bouquet compositions
-            if (roseSpin->value() > 0) {
-                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
-                query.addBindValue(purchaseId);
-                query.addBindValue("Roses");
-                query.addBindValue(roseSpin->value());
-                query.addBindValue(2.0);
-                query.exec();
-            }
-            if (tulipSpin->value() > 0) {
-                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
-                query.addBindValue(purchaseId);
-                query.addBindValue("Tulipes");
-                query.addBindValue(tulipSpin->value());
-                query.addBindValue(1.5);
-                query.exec();
-            }
-            if (lilySpin->value() > 0) {
-                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
-                query.addBindValue(purchaseId);
-                query.addBindValue("Lys");
-                query.addBindValue(lilySpin->value());
-                query.addBindValue(3.0);
-                query.exec();
-            }
-            if (daisySpin->value() > 0) {
-                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
-                query.addBindValue(purchaseId);
-                query.addBindValue("Marguerites");
-                query.addBindValue(daisySpin->value());
-                query.addBindValue(1.0);
-                query.exec();
-            }
-            if (orchidSpin->value() > 0) {
-                query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
-                query.addBindValue(purchaseId);
-                query.addBindValue("Orchidées");
-                query.addBindValue(orchidSpin->value());
-                query.addBindValue(4.0);
-                query.exec();
+            QVector<Flower> flowers = Flowers::getFlowers();
+            for (int i = 0; i < flowers.size() && i < flowerSpins.size(); ++i) {
+                if (flowerSpins[i]->value() > 0) {
+                    query.prepare("INSERT INTO bouquet_compositions (purchase_id, flower_type, quantity, unit_price) VALUES (?, ?, ?, ?)");
+                    query.addBindValue(purchaseId);
+                    query.addBindValue(flowers[i].name);
+                    query.addBindValue(flowerSpins[i]->value());
+                    query.addBindValue(flowers[i].price);
+                    query.exec();
+                }
             }
         }
         
@@ -208,11 +224,9 @@ void AddPurchase::addPurchase() {
 void AddPurchase::resetCombos() {
     userCombo->setCurrentIndex(-1);
     productCombo->setCurrentIndex(-1);
-    roseSpin->setValue(0);
-    tulipSpin->setValue(0);
-    lilySpin->setValue(0);
-    daisySpin->setValue(0);
-    orchidSpin->setValue(0);
+    for (QSpinBox* spin : flowerSpins) {
+        spin->setValue(0);
+    }
 }
 
 void AddPurchase::onProductChanged() {
@@ -226,11 +240,13 @@ void AddPurchase::onProductChanged() {
 }
 
 void AddPurchase::updateBouquetPrice() {
-    double total = roseSpin->value() * 2.0 +
-                   tulipSpin->value() * 1.5 +
-                   lilySpin->value() * 3.0 +
-                   daisySpin->value() * 1.0 +
-                   orchidSpin->value() * 4.0;
+    QVector<Flower> flowers = Flowers::getFlowers();
+    double total = 0.0;
+    
+    for (int i = 0; i < flowers.size() && i < flowerSpins.size(); ++i) {
+        total += flowerSpins[i]->value() * flowers[i].price;
+    }
+    
     int bouquetIndex = productCombo->findText("Handmade Bouquet", Qt::MatchStartsWith);
     if (bouquetIndex != -1) {
         productCombo->setItemText(bouquetIndex, QString("Handmade Bouquet (%1€)").arg(total));

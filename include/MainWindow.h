@@ -9,6 +9,7 @@ class AddPurchase;
 class UserRegistration;
 class ProductRegistration;
 class EditData;
+class FlowersManagement;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -32,6 +33,7 @@ private:
     UserRegistration *userRegistrationTab;
     ProductRegistration *productRegistrationTab;
     EditData *editDataTab;
+    FlowersManagement *flowersManagementTab;
 };
 
 #endif
