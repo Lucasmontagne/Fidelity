@@ -64,6 +64,29 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     QWidget *purchaseTab = new QWidget;
     QVBoxLayout *purchaseLayout = new QVBoxLayout(purchaseTab);
 
+    // Date range selection
+    QHBoxLayout *dateRangeLayout = new QHBoxLayout;
+    dateRangeLayout->addWidget(new QLabel("Du :"));
+    startDateEdit = new QDateEdit;
+    startDateEdit->setDate(QDate::currentDate().addDays(-30)); // Default to last 30 days
+    startDateEdit->setCalendarPopup(true);
+    startDateEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
+    dateRangeLayout->addWidget(startDateEdit);
+    dateRangeLayout->addWidget(new QLabel("Au :"));
+    endDateEdit = new QDateEdit;
+    endDateEdit->setDate(QDate::currentDate());
+    endDateEdit->setCalendarPopup(true);
+    endDateEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
+    dateRangeLayout->addWidget(endDateEdit);
+    filterPurchasesButton = new QPushButton("Filtrer");
+    filterPurchasesButton->setStyleSheet(
+        "QPushButton { background-color: #2196F3; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
+        "QPushButton:hover { background-color: #1976D2; }"
+    );
+    dateRangeLayout->addWidget(filterPurchasesButton);
+    dateRangeLayout->addStretch();
+    purchaseLayout->addLayout(dateRangeLayout);
+
     purchaseLayout->addWidget(new QLabel("Achats :"));
     purchaseTable = new QTableWidget;
     purchaseTable->setColumnCount(5);
@@ -199,6 +222,7 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     connect(exportPurchaseButton, &QPushButton::clicked, this, &EditData::exportPurchase);
     connect(savePurchaseButton, &QPushButton::clicked, this, &EditData::savePurchase);
     connect(deletePurchaseButton, &QPushButton::clicked, this, &EditData::deletePurchase);
+    connect(filterPurchasesButton, &QPushButton::clicked, this, &EditData::filterPurchases);
 }
 
 void EditData::loadUsers() {
@@ -234,11 +258,22 @@ void EditData::loadProducts() {
 }
 
 void EditData::loadPurchases() {
+    QDate startDate = startDateEdit->date();
+    QDate endDate = endDateEdit->date();
+    loadPurchases(startDate, endDate);
+}
+
+void EditData::loadPurchases(QDate startDate, QDate endDate) {
     purchaseTable->setRowCount(0);
     QSqlQuery query(Database::qdb());
-    query.exec("SELECT pur.id, u.name, p.name, pur.date, p.price FROM purchases pur "
-               "JOIN users u ON pur.user_id = u.id "
-               "JOIN products p ON pur.product_id = p.id ORDER BY pur.date DESC");
+    query.prepare("SELECT pur.id, u.name, p.name, pur.date, p.price FROM purchases pur "
+                  "JOIN users u ON pur.user_id = u.id "
+                  "JOIN products p ON pur.product_id = p.id "
+                  "WHERE substr(pur.date, 1, 10) >= ? AND substr(pur.date, 1, 10) <= ? "
+                  "ORDER BY pur.date DESC");
+    query.addBindValue(startDate.toString("yyyy-MM-dd"));
+    query.addBindValue(endDate.toString("yyyy-MM-dd"));
+    query.exec();
     int row = 0;
     while (query.next()) {
         purchaseTable->insertRow(row);
@@ -270,6 +305,10 @@ void EditData::loadPurchases() {
 
         row++;
     }
+}
+
+void EditData::filterPurchases() {
+    loadPurchases();
 }
 
 void EditData::onUserSelected() {
@@ -382,19 +421,22 @@ void EditData::exportPurchase() {
         return;
     }
 
-    QString today = QDateTime::currentDateTime().toString("yyyy-MM-dd");
+    QDate startDate = startDateEdit->date();
+    QDate endDate = endDateEdit->date();
+    QString dateRange = QString("%1 à %2").arg(startDate.toString("yyyy-MM-dd"), endDate.toString("yyyy-MM-dd"));
 
-    // Get purchases for today
+    // Get purchases for the selected date range
     QSqlQuery query(Database::qdb());
     query.prepare("SELECT pur.id, u.name, p.name, pur.date FROM purchases pur "
                   "JOIN users u ON pur.user_id = u.id "
                   "JOIN products p ON pur.product_id = p.id "
-                  "WHERE substr(pur.date, 1, 10) = ? ORDER BY pur.date");
-    query.addBindValue(today);
+                  "WHERE substr(pur.date, 1, 10) >= ? AND substr(pur.date, 1, 10) <= ? ORDER BY pur.date");
+    query.addBindValue(startDate.toString("yyyy-MM-dd"));
+    query.addBindValue(endDate.toString("yyyy-MM-dd"));
     query.exec();
 
     if (!query.first()) {
-        QMessageBox::information(this, "Information", "Aucun achat trouvé pour aujourd'hui");
+        QMessageBox::information(this, "Information", QString("Aucun achat trouvé pour la période %1").arg(dateRange));
         return;
     }
 
@@ -402,7 +444,7 @@ void EditData::exportPurchase() {
 
     // Prepare data
     QString csvData = "ID Achat;Client;Article;Date;Prix\n";
-    QString htmlData = "<h1>Achats du " + today + "</h1><table border='1'><tr><th>ID Achat</th><th>Client</th><th>Article</th><th>Date</th><th>Prix</th></tr>";
+    QString htmlData = "<h1>Achats du " + dateRange + "</h1><table border='1'><tr><th>ID Achat</th><th>Client</th><th>Article</th><th>Date</th><th>Prix</th></tr>";
 
     QLocale locale = QLocale::system();
 
@@ -443,7 +485,8 @@ void EditData::exportPurchase() {
     htmlData += QString("<tr><td colspan='4'><b>Total</b></td><td><b>€%1</b></td></tr></table>").arg(total, 0, 'f', 2);
 
     // Export CSV
-    QString csvFileName = folderPath + "/achats_" + today + ".csv";
+    QString dateRangeFile = QString("%1_%2").arg(startDate.toString("yyyy-MM-dd"), endDate.toString("yyyy-MM-dd"));
+    QString csvFileName = folderPath + "/achats_" + dateRangeFile + ".csv";
     QFile csvFile(csvFileName);
     if (csvFile.open(QIODevice::WriteOnly | QIODevice::Text)) {
         QTextStream out(&csvFile);

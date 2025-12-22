@@ -8,6 +8,7 @@
 #include <QPushButton>
 #include <QTableWidget>
 #include <QComboBox>
+#include <QDateEdit>
 
 class EditData : public QWidget {
     Q_OBJECT
@@ -36,6 +37,8 @@ private slots:
     void deleteUser();
     void deleteProduct();
     void deletePurchase();
+    void filterPurchases();
+    void loadPurchases(QDate startDate, QDate endDate);
 
 private:
     QTabWidget *editTabWidget;
@@ -59,6 +62,9 @@ private:
     QComboBox *editUserCombo;
     QComboBox *editProductCombo;
     QLineEdit *editDateEdit;
+    QDateEdit *startDateEdit;
+    QDateEdit *endDateEdit;
+    QPushButton *filterPurchasesButton;
     QPushButton *exportPurchaseButton;
     QPushButton *savePurchaseButton;
     QPushButton *deletePurchaseButton;
