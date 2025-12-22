@@ -22,7 +22,7 @@ FlowersManagement::FlowersManagement(QWidget *parent) : QWidget(parent) {
         "QTableWidget { border: 1px solid #ccc; border-radius: 4px; background-color: white; }"
         "QHeaderView::section { background-color: #f0f0f0; padding: 8px; border: none; border-bottom: 1px solid #ccc; }"
         "QTableWidget::item { padding: 8px; border-bottom: 1px solid #eee; }"
-        "QTableWidget::item:selected { background-color: #e3f2fd; }"
+        "QTableWidget::item:selected { background-color: #e3f2fd; color: #1976D2;}"
     );
     flowersTable->horizontalHeader()->setStretchLastSection(true);
     flowersTable->setSelectionBehavior(QAbstractItemView::SelectRows);

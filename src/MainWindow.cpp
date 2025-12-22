@@ -11,27 +11,31 @@
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     tabWidget = new QTabWidget;
+    // Create tabs
     userRegistrationTab = new UserRegistration;
     productRegistrationTab = new ProductRegistration;
     addPurchaseTab = new AddPurchase;
     userDetailsTab = new UserDetails;
-    editDataTab = new EditData;
     flowersManagementTab = new FlowersManagement;
+    editDataTab = new EditData;
+    // Add tabs to tab widget
     tabWidget->addTab(addPurchaseTab, "Associer un achat");
     tabWidget->addTab(userDetailsTab, "Résumé des achats");
     tabWidget->addTab(userRegistrationTab, "Nouveau client");
     tabWidget->addTab(productRegistrationTab, "Nouvel article");
-    tabWidget->addTab(editDataTab, "Modifier des données");
     tabWidget->addTab(flowersManagementTab, "Gestion des fleurs");
+    tabWidget->addTab(editDataTab, "Modifier des données");
     setCentralWidget(tabWidget);
+    // Connect signals and slots
     connect(addPurchaseTab, &AddPurchase::purchaseAdded, this, &MainWindow::onPurchaseAdded);
     connect(userRegistrationTab, &UserRegistration::userAdded, this, &MainWindow::onUserAdded);
     connect(productRegistrationTab, &ProductRegistration::productAdded, this, &MainWindow::onProductAdded);
+    connect(flowersManagementTab, &FlowersManagement::flowersChanged, addPurchaseTab, &AddPurchase::loadFlowers);
     connect(editDataTab, &EditData::userDeleted, this, &MainWindow::onUserDeleted);
     connect(editDataTab, &EditData::productDeleted, this, &MainWindow::onProductDeleted);
     connect(editDataTab, &EditData::purchaseDeleted, this, &MainWindow::onPurchaseDeleted);
-    connect(flowersManagementTab, &FlowersManagement::flowersChanged, addPurchaseTab, &AddPurchase::loadFlowers);
     connect(tabWidget, &QTabWidget::currentChanged, this, &MainWindow::onTabChanged);
+    // Set window properties
     setWindowTitle("Fidelity");
     setWindowIcon(QIcon(":/Logo4.png"));
     setMinimumSize(1000, 600);
