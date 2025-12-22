@@ -117,6 +117,20 @@ void UserDetails::loadPurchases(int userId) {
         QString date = query.value(2).toString();
         int purchaseId = query.value(3).toInt();
 
+        // For handmade bouquets, calculate price from compositions
+        if (productName == "Handmade Bouquet") {
+            QSqlQuery compQuery(Database::qdb());
+            compQuery.prepare("SELECT quantity, unit_price FROM bouquet_compositions WHERE purchase_id = ?");
+            compQuery.addBindValue(purchaseId);
+            compQuery.exec();
+            price = 0.0;
+            while (compQuery.next()) {
+                int quantity = compQuery.value(0).toInt();
+                double unitPrice = compQuery.value(1).toDouble();
+                price += quantity * unitPrice;
+            }
+        }
+
         purchaseTable->setItem(row, 0, new QTableWidgetItem(productName));
         purchaseTable->setItem(row, 1, new QTableWidgetItem(QString("€%1").arg(price, 0, 'f', 2)));
         purchaseTable->setItem(row, 2, new QTableWidgetItem(date));

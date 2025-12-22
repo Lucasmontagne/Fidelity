@@ -232,6 +232,20 @@ void EditData::loadPurchases() {
         QString date = query.value(3).toString();
         double price = query.value(4).toDouble();
 
+        // For handmade bouquets, calculate price from compositions
+        if (productName == "Handmade Bouquet") {
+            QSqlQuery compQuery(Database::qdb());
+            compQuery.prepare("SELECT quantity, unit_price FROM bouquet_compositions WHERE purchase_id = ?");
+            compQuery.addBindValue(id);
+            compQuery.exec();
+            price = 0.0;
+            while (compQuery.next()) {
+                int quantity = compQuery.value(0).toInt();
+                double unitPrice = compQuery.value(1).toDouble();
+                price += quantity * unitPrice;
+            }
+        }
+
         purchaseTable->setItem(row, 0, new QTableWidgetItem(QString::number(id)));
         purchaseTable->setItem(row, 1, new QTableWidgetItem(userName));
         purchaseTable->setItem(row, 2, new QTableWidgetItem(productName));
@@ -442,6 +456,13 @@ void EditData::deletePurchase() {
     }
 
     QSqlQuery query(Database::qdb());
+    
+    // Delete bouquet compositions first
+    query.prepare("DELETE FROM bouquet_compositions WHERE purchase_id = ?");
+    query.addBindValue(purchaseId);
+    query.exec();
+    
+    // Then delete the purchase
     query.prepare("DELETE FROM purchases WHERE id = ?");
     query.addBindValue(purchaseId);
 

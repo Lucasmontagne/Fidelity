@@ -175,20 +175,11 @@ void AddPurchase::addPurchase() {
     bool isBouquet = productName.startsWith("Handmade Bouquet");
     
     if (isBouquet) {
-        // Calculate total price
+        // Calculate total price (not stored in products table anymore)
         QVector<Flower> flowers = Flowers::getFlowers();
         double total = 0.0;
         for (int i = 0; i < flowers.size() && i < flowerSpins.size(); ++i) {
             total += flowerSpins[i]->value() * flowers[i].price;
-        }
-        
-        // Update the bouquet product price in database
-        query.prepare("UPDATE products SET price = ? WHERE id = ?");
-        query.addBindValue(total);
-        query.addBindValue(productId);
-        if (!query.exec()) {
-            QMessageBox::warning(this, "Erreur", "Échec de la mise à jour du prix du bouquet");
-            return;
         }
     }
 
