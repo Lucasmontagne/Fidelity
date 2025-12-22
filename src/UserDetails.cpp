@@ -118,7 +118,7 @@ void UserDetails::loadPurchases(int userId) {
         int purchaseId = query.value(3).toInt();
 
         // For handmade bouquets, calculate price from compositions
-        if (productName == "Handmade Bouquet") {
+        if (productName == "Bouquet") {
             QSqlQuery compQuery(Database::qdb());
             compQuery.prepare("SELECT quantity, unit_price FROM bouquet_compositions WHERE purchase_id = ?");
             compQuery.addBindValue(purchaseId);

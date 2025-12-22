@@ -172,7 +172,7 @@ void AddPurchase::addPurchase() {
     
     // Check if this is a bouquet purchase
     QString productName = productCombo->currentText();
-    bool isBouquet = productName.startsWith("Handmade Bouquet");
+    bool isBouquet = productName.startsWith("Bouquet");
     
     if (isBouquet) {
         // Calculate total price (not stored in products table anymore)
@@ -222,7 +222,7 @@ void AddPurchase::resetCombos() {
 
 void AddPurchase::onProductChanged() {
     QString productName = productCombo->currentText();
-    if (productName.startsWith("Handmade Bouquet")) {
+    if (productName.startsWith("Bouquet")) {
         bouquetGroup->setVisible(true);
         updateBouquetPrice();
     } else {
@@ -238,8 +238,8 @@ void AddPurchase::updateBouquetPrice() {
         total += flowerSpins[i]->value() * flowers[i].price;
     }
     
-    int bouquetIndex = productCombo->findText("Handmade Bouquet", Qt::MatchStartsWith);
+    int bouquetIndex = productCombo->findText("Bouquet", Qt::MatchStartsWith);
     if (bouquetIndex != -1) {
-        productCombo->setItemText(bouquetIndex, QString("Handmade Bouquet (%1€)").arg(total));
+        productCombo->setItemText(bouquetIndex, QString("Bouquet (%1€)").arg(total));
     }
 }

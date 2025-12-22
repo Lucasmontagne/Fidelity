@@ -34,8 +34,8 @@ bool Database::connect() {
         return false;
     }
     
-    // Insert default Handmade Bouquet product if it doesn't exist
-    if (!query.exec("INSERT INTO products (name, price) SELECT 'Handmade Bouquet', 0.0 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name = 'Handmade Bouquet');")) {
+    // Insert default Bouquet product if it doesn't exist
+    if (!query.exec("INSERT INTO products (name, price) SELECT 'Bouquet', 0.0 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name = 'Bouquet');")) {
         qDebug() << "Insert bouquet product failed:" << query.lastError().text();
         return false;
     }

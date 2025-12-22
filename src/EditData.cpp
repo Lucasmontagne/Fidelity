@@ -51,6 +51,58 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
     userEditLayout->addWidget(userEmailEdit);
     userEditLayout->addStretch();
 
+    // Purchase editing tab
+    QWidget *purchaseTab = new QWidget;
+    QVBoxLayout *purchaseLayout = new QVBoxLayout(purchaseTab);
+
+    purchaseLayout->addWidget(new QLabel("Achats :"));
+    purchaseTable = new QTableWidget;
+    purchaseTable->setColumnCount(5);
+    purchaseTable->setHorizontalHeaderLabels({"ID", "Client", "Article", "Date", "Prix"});
+    purchaseTable->horizontalHeader()->setStretchLastSection(true);
+    purchaseTable->setStyleSheet(
+        "QTableWidget { border: 1px solid #ccc; border-radius: 4px; background-color: white; gridline-color: #ddd; }"
+        "QHeaderView::section { background-color: #f5f5f5; padding: 8px; border: 1px solid #ccc; font-weight: bold; }"
+        "QTableWidget::item { padding: 8px; border-bottom: 1px solid #eee; }"
+        "QTableWidget::item:selected { background-color: #e3f2fd; color: #1976D2; }"
+    );
+    purchaseTable->setAlternatingRowColors(true);
+    purchaseTable->setSelectionBehavior(QAbstractItemView::SelectRows);
+    purchaseLayout->addWidget(purchaseTable);
+
+    QHBoxLayout *purchaseEditLayout = new QHBoxLayout;
+    purchaseEditLayout->addWidget(new QLabel("Client :"));
+    editUserCombo = new QComboBox;
+    editUserCombo->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
+    purchaseEditLayout->addWidget(editUserCombo);
+    purchaseEditLayout->addWidget(new QLabel("Article :"));
+    editProductCombo = new QComboBox;
+    editProductCombo->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
+    purchaseEditLayout->addWidget(editProductCombo);
+    purchaseEditLayout->addWidget(new QLabel("Date :"));
+    editDateEdit = new QLineEdit;
+    editDateEdit->setPlaceholderText("YYYY-MM-DD HH:MM:SS");
+    editDateEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
+    purchaseEditLayout->addWidget(editDateEdit);
+
+    QHBoxLayout *purchaseButtonLayout = new QHBoxLayout;
+    savePurchaseButton = new QPushButton("Sauvegarder");
+    savePurchaseButton->setStyleSheet(
+        "QPushButton { background-color: #FF9800; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
+        "QPushButton:hover { background-color: #F57C00; }"
+    );
+    deletePurchaseButton = new QPushButton("Supprimer");
+    deletePurchaseButton->setStyleSheet(
+        "QPushButton { background-color: #f44336; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
+        "QPushButton:hover { background-color: #da190b; }"
+    );
+    purchaseButtonLayout->addWidget(savePurchaseButton);
+    purchaseButtonLayout->addWidget(deletePurchaseButton);
+    purchaseLayout->addLayout(purchaseEditLayout);
+    purchaseLayout->addLayout(purchaseButtonLayout);
+
+    editTabWidget->addTab(purchaseTab, "Achats");
+
     QHBoxLayout *userButtonLayout = new QHBoxLayout;
     saveUserButton = new QPushButton("Sauvegarder");
     saveUserButton->setStyleSheet(
@@ -114,58 +166,6 @@ EditData::EditData(QWidget *parent) : QWidget(parent) {
 
     productLayout->addLayout(productEditLayout);
     editTabWidget->addTab(productTab, "Articles");
-
-    // Purchase editing tab
-    QWidget *purchaseTab = new QWidget;
-    QVBoxLayout *purchaseLayout = new QVBoxLayout(purchaseTab);
-
-    purchaseLayout->addWidget(new QLabel("Achats :"));
-    purchaseTable = new QTableWidget;
-    purchaseTable->setColumnCount(5);
-    purchaseTable->setHorizontalHeaderLabels({"ID", "Client", "Article", "Date", "Prix"});
-    purchaseTable->horizontalHeader()->setStretchLastSection(true);
-    purchaseTable->setStyleSheet(
-        "QTableWidget { border: 1px solid #ccc; border-radius: 4px; background-color: white; gridline-color: #ddd; }"
-        "QHeaderView::section { background-color: #f5f5f5; padding: 8px; border: 1px solid #ccc; font-weight: bold; }"
-        "QTableWidget::item { padding: 8px; border-bottom: 1px solid #eee; }"
-        "QTableWidget::item:selected { background-color: #e3f2fd; color: #1976D2; }"
-    );
-    purchaseTable->setAlternatingRowColors(true);
-    purchaseTable->setSelectionBehavior(QAbstractItemView::SelectRows);
-    purchaseLayout->addWidget(purchaseTable);
-
-    QHBoxLayout *purchaseEditLayout = new QHBoxLayout;
-    purchaseEditLayout->addWidget(new QLabel("Client :"));
-    editUserCombo = new QComboBox;
-    editUserCombo->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
-    purchaseEditLayout->addWidget(editUserCombo);
-    purchaseEditLayout->addWidget(new QLabel("Article :"));
-    editProductCombo = new QComboBox;
-    editProductCombo->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
-    purchaseEditLayout->addWidget(editProductCombo);
-    purchaseEditLayout->addWidget(new QLabel("Date :"));
-    editDateEdit = new QLineEdit;
-    editDateEdit->setPlaceholderText("YYYY-MM-DD HH:MM:SS");
-    editDateEdit->setStyleSheet("padding: 8px; border: 1px solid #ccc; border-radius: 4px;");
-    purchaseEditLayout->addWidget(editDateEdit);
-
-    QHBoxLayout *purchaseButtonLayout = new QHBoxLayout;
-    savePurchaseButton = new QPushButton("Sauvegarder");
-    savePurchaseButton->setStyleSheet(
-        "QPushButton { background-color: #FF9800; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
-        "QPushButton:hover { background-color: #F57C00; }"
-    );
-    deletePurchaseButton = new QPushButton("Supprimer");
-    deletePurchaseButton->setStyleSheet(
-        "QPushButton { background-color: #f44336; color: white; padding: 8px 16px; border: none; border-radius: 4px; }"
-        "QPushButton:hover { background-color: #da190b; }"
-    );
-    purchaseButtonLayout->addWidget(savePurchaseButton);
-    purchaseButtonLayout->addWidget(deletePurchaseButton);
-    purchaseLayout->addLayout(purchaseEditLayout);
-    purchaseLayout->addLayout(purchaseButtonLayout);
-
-    editTabWidget->addTab(purchaseTab, "Achats");
 
     mainLayout->addWidget(editTabWidget);
     setLayout(mainLayout);
@@ -233,7 +233,7 @@ void EditData::loadPurchases() {
         double price = query.value(4).toDouble();
 
         // For handmade bouquets, calculate price from compositions
-        if (productName == "Handmade Bouquet") {
+        if (productName == "Bouquet") {
             QSqlQuery compQuery(Database::qdb());
             compQuery.prepare("SELECT quantity, unit_price FROM bouquet_compositions WHERE purchase_id = ?");
             compQuery.addBindValue(id);
