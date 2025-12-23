@@ -311,12 +311,13 @@ void AddPurchase::addPurchase() {
 
 void AddPurchase::resetCombos() {
     userCombo->setCurrentIndex(-1);
-    productCombo->setCurrentIndex(-1);
+    productCombo->setCurrentIndex(0);
     for (int i = 0; i < flowerQuantities.size(); ++i) {
         flowerQuantities[i] = 0;
         quantityLabels[i]->setText("0");
     }
     updateBouquetPrice();
+    onProductChanged();
 }
 
 void AddPurchase::onProductChanged() {
